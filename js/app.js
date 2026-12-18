@@ -55,7 +55,7 @@
   var screens = {
     home: function () { return $('#home').innerHTML; },
     letter: function () {
-      return shell(['home', 'На главную'], 'Почта Деда Мороза', '<h2>Бесплатное письмо от Деда Мороза</h2><p>Без регистрации. Хватит одной минуты.</p>' + kidName(0, 'Имя ребёнка') + '<fieldset><legend>Возраст</legend>' + ages(0) + '</fieldset>' +
+      return shell(['home', 'О квесте'], 'Почта Деда Мороза', '<h2>Бесплатное письмо от Деда Мороза</h2><p>Без регистрации. Хватит одной минуты.</p>' + kidName(0, 'Имя ребёнка') + '<fieldset><legend>Возраст</legend>' + ages(0) + '</fieldset>' +
         '<fieldset><legend>За что похвалить <span>до трёх, можно пропустить</span></legend>' + seg('praise', THEME.praise.map(function (p) { return [p.id, p.label]; }), F.praise.ids, 'chips') + '</fieldset>' +
         '<fieldset><label class="lab" for="own">Своими словами <span>по желанию</span></label><input type="text" id="own" maxlength="120" autocomplete="off" value="' + esc(F.praise.text) + '" placeholder="ты больше не боишься темноты"><p class="small" style="margin-top:8px">В письме будет: «И ещё я знаю вот что: …»</p></fieldset>' +
         '<div class="go"><button class="btn wide" data-act="write">Написать письмо</button><p class="small" style="margin-top:14px">' + privacy + '</p></div>');
@@ -74,7 +74,7 @@
         (F.n > 1 ? '<p class="small" style="margin-top:14px">Если ребёнок читает лучше или хуже ровесников, смело берите соседний возраст.</p><fieldset><legend>Подарок</legend>' + seg('gifts', [['one', 'Один на всех'], ['own', 'У каждого свой']], F.gifts) + '</fieldset>' : '') +
         '<fieldset><legend>' + (F.n > 1 ? 'Что любят' : 'Что любит') + ' <span>до двух, можно пропустить</span></legend>' + seg('like', THEME.interests.map(function (x) { return [x.id, x.label, x.icon]; }), F.interests, 'chips') + '</fieldset>' +
         '<fieldset><label class="lab" for="pet">Кличка питомца <span>если есть</span></label><input type="text" id="pet" maxlength="16" autocomplete="off" value="' + esc(F.pet) + '" placeholder="Барсик"><div id="petkind" style="margin-top:8px"' + (pet ? '' : ' hidden') + '>' + seg('petKind', [['cat', 'Кошка'], ['dog', 'Собака'], ['other', 'Другой зверь']], F.petKind) + '</div></fieldset>' +
-        '<fieldset><legend>Как играем</legend>' + seg('printer', [['0', 'Без принтера'], ['1', 'Напечатаю карточки']], F.printer === null ? '' : F.printer ? '1' : '0') + '<p class="small" style="margin-top:8px">Без принтера: карточки показывает телефон, а по дому лежат бумажки с номерами.</p>' + err(F.printer === null, 'Выберите вариант, от него зависят задания.') + '</fieldset>' +
+        '<fieldset><legend>Как играем</legend>' + seg('printer', [['0', 'Играем с телефона'], ['1', 'Распечатаю карточки']], F.printer === null ? '' : F.printer ? '1' : '0') + '<p class="small" style="margin-top:8px">С телефона: загадки показывает телефон, а по дому лежат бумажки с номерами. Распечатать: получите файл PDF с карточками, печать дома или в копицентре.</p>' + err(F.printer === null, 'Выберите вариант, от него зависят задания.') + '</fieldset>' +
         '<div class="go"><button class="btn wide" data-act="form">Выбрать места</button><p class="small" style="margin-top:14px">' + privacy + '</p></div>');
     },
     places: function () {
@@ -110,10 +110,10 @@
     result: function () {
       var q = S.quest, tabs = [['cheat', 'Шпаргалка'], ['cards', 'Карточки'], q.printer ? ['print', 'Печать'] : ['copy', 'Переписать']], t = S.tab, b = '', live = !S.example;
       if (t === 'cheat') b = '<h3>Что сделать до игры</h3>' + View.prep(q) + '<div class="okline">' + icon('check') + '<span>Маршрут проверен: каждая загадка ведёт в одно место, последняя к подарку</span></div>' + (live ? '<p class="small">Задание не подходит? Замените или уберите его. Остальные карточки останутся на месте, проверка пройдёт заново.</p>' : '') + View.cheat(q, live) + View.trouble(q);
-      if (t === 'cards') b = (q.printer || S.example ? '' : '<p><button class="btn alt wide" data-act="pdf">Скачать PDF</button></p>') + '<div class="stack">' + View.letter(q) + q.cards.map(function (c) { return View.card(c, q); }).join('') + View.diplomas(q).join('') + '</div>';
-      if (t === 'print') { var sh = View.sheets(q); b = '<p>Листов A4: ' + sh.length + '. Чёрно-белой печати достаточно.' + (q.kids.length < 3 ? ' Карточки разрежьте по пунктиру.' : ' Карточка занимает целый лист, чтобы всем хватило места.') + '</p><p class="small">Комплект ' + q.id + '. Этот номер напечатан на шпаргалке: так видно, что листы и телефон от одного квеста.</p><p><button class="btn wide" data-act="pdf">Скачать PDF</button></p>' + (inClaude ? '' : '<p><button class="btn alt wide" data-act="print">Напечатать сразу</button></p>') + '<div class="sheets">' + sh.map(function (s) { return '<div class="pw">' + s + '</div>'; }).join('') + '</div>'; }
+      if (t === 'cards') b = (q.printer || S.example ? '' : '<p><button class="btn alt wide" data-act="pdf">Скачать PDF для печати</button></p>') + '<div class="stack">' + View.letter(q) + q.cards.map(function (c) { return View.card(c, q); }).join('') + View.diplomas(q).join('') + '</div>';
+      if (t === 'print') { var sh = View.sheets(q); b = '<p>Листов A4: ' + sh.length + '. Чёрно-белой печати достаточно.' + (q.kids.length < 3 ? ' Карточки разрежьте по пунктиру.' : ' Карточка занимает целый лист, чтобы всем хватило места.') + '</p><p class="small">Комплект ' + q.id + '. Этот номер напечатан на шпаргалке: так видно, что листы и телефон от одного квеста.</p><p><button class="btn wide" data-act="pdf">Скачать PDF для печати</button></p><p class="small">Это файл со всеми карточками. Распечатайте его дома или в копицентре: подойдёт обычная бумага A4 и чёрно-белая печать.</p><div class="sheets">' + sh.map(function (s) { return '<div class="pw">' + s + '</div>'; }).join('') + '</div>'; }
       if (t === 'copy') b = '<p>Перепишите крупно, печатными буквами. Одна бумажка на одну карточку.</p><p><button class="btn alt wide" data-act="copy">Скопировать всё</button></p><div class="stack"><div class="copyc"><h3>Письмо</h3>' + esc(letterText(q)) + '</div>' + q.cards.map(function (c) { return '<div class="copyc"><h3>№ ' + c.n + '</h3><div class="g">' + esc(View.text(c, q)) + '</div></div>'; }).join('') + '</div>';
-      return shell(['home', 'На главную'], q.team ? 'Дело команды' : 'Дело: ' + esc(q.kids[0].name), (S.example ? '<div class="ribbon">Готовый пример: ' + esc(S.example) + '</div>' : '') +
+      return shell(['home', 'О квесте'], q.team ? 'Дело команды' : 'Дело: ' + esc(q.kids[0].name), (S.example ? '<div class="ribbon">Готовый пример: ' + esc(S.example) + '</div>' : '') +
         (S.done ? '<div class="donebox"><h2>Подарок найден!</h2><p>Если игра удалась, порадуйте знакомых с детьми.</p><button class="btn wide" data-act="friends">Собрать квест для других детей</button><button class="link" data-act="link">Скопировать ссылку на сайт</button><button class="link" data-go="feedback">Рассказать, как прошло</button></div>' : '<h2>' + (S.example ? 'Так выглядит весь квест' : 'Проверьте маршрут и играйте') + '</h2>') +
         (!S.example && !S.done && !(S.start > 0) ? '<p style="margin-top:12px">Сначала разложите карточки по списку «Что сделать до игры» ниже, это минут 10. Потом начинайте.</p>' : '') +
         '<p style="margin-top:16px"><button class="btn ' + (S.done ? 'alt ' : '') + 'wide" data-act="play">' + (S.start > 0 ? 'Продолжить игру с карточки № ' + S.start : S.done ? 'Сыграть ещё раз' : S.example ? 'Попробовать как ребёнок' : 'Всё разложено, отдать телефон ребёнку') + '</button></p><p class="small">В игре ребёнок не видит ответы, цену и место подарка. Выйти может взрослый: удерживайте круглую кнопку с замком.</p>' +
@@ -136,7 +136,7 @@
     },
     companies: function () {
       var sum = PR.code * PR.pack;
-      return shell(['home', 'На главную'], 'Для компаний', '<h2>Новогодние квесты для детей сотрудников и гостей</h2><p>' + PR.pack + ' одноразовых кодов. Каждый открывает один персональный квест у себя дома: дети от 3 до 12 лет, команда до четырёх человек, с принтером или без.</p>' +
+      return shell(['home', 'О квесте'], 'Для компаний', '<h2>Новогодние квесты для детей сотрудников и гостей</h2><p>' + PR.pack + ' одноразовых кодов. Каждый открывает один персональный квест у себя дома: дети от 3 до 12 лет, команда до четырёх человек, с принтером или без.</p>' +
         '<div class="sum">' + rub(sum) + '</div><p>' + PR.pack + ' кодов по ' + rub(PR.code) + '. В розницу такой квест стоит ' + rub(PR.one) + ' для одного ребёнка и ' + rub(PR.team) + ' для команды.</p>' +
         '<h3 style="margin-top:26px">Как это проходит</h3><ol class="prep"><li>Вы получаете список кодов и раздаёте их удобным способом.</li><li>Родитель заходит на сайт, заполняет анкету и вводит код вместо оплаты.</li><li>Квест собирается сразу. На подготовку дома закладывайте 10–15 минут.</li></ol>' +
         '<h3 style="margin-top:22px">Данные детей к вам не попадают</h3><p>Анкету заполняет родитель, имя ребёнка хранится только на телефоне родителя. Вы узнаете лишь одно: сколько кодов из пакета уже использовано.</p>' +
@@ -382,6 +382,7 @@
   var old = kept(), d = box('tab');
   if (location.hash === '#companies') S.screen = 'companies';
   else if (location.hash === '#feedback') S.screen = 'feedback';
+  else if (location.hash === '#letter') S.screen = 'letter';
   else if (location.hash === '#example') { render(); return example('misha'); }
   else if (old && old.play >= 0) return resume(old);         // посреди игры ребёнок сразу попадает на свою карточку, а не к ответам
   else if (d && d.screen) { F = d.form; S.screen = d.screen; }
