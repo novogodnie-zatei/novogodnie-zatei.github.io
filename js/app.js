@@ -4,13 +4,16 @@
   var KEY = 'quest-v3', DAYS = 30, HINT_AFTER = 60, inClaude = !!window.claude, downloads = null, busy = false;
   if (inClaude && window.claude.use) window.claude.use('downloads').then(function (d) { downloads = d; }).catch(function () {});
 
-  var blank = function () { return {n: 1, kids: [0, 1, 2, 3].map(function () { return {name: '', band: 0}; }), interests: [], pet: '', petKind: 'cat', printer: null, len: 8, lenSet: false, gifts: 'one', big: false, places: [], gift: '', first: '', praise: {ids: [], text: ''}}; };
+  var blank = function () { return {n: 1, kids: [0, 1, 2, 3].map(function () { return {name: '', band: 0}; }), interests: [], pet: '', petKind: 'cat', printer: null, len: 8, lenSet: false, gifts: 'one', big: false, places: [], gift: '', first: '', praise: {ids: [], text: ''}, utro: false, utroPaid: false}; };
   var F = blank(), S = {screen: 'home', raw: null, words: {}, quest: null, token: '', seed: 1, example: '', tab: 'cheat', tried: false, play: -1, hint: false, answer: false, opened: 0, gate: false, arm: '', fail: '', auto: false, done: false, start: 0, code: '', codeErr: '', fb: {rate: '', age: '', text: '', contact: ''}, fbSent: false, fbFrom: 'home'};
 
   /* ---------- мелочи ---------- */
   function rub(n) { var s = (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0).replace('.', ','); return s.replace(/\B(?=(\d{3})+(,|$))/g, ' ') + ' BYN'; }
   function rur(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' ₽'; }
-  function price() { return rub(F.n > 1 ? PR.team : PR.one); }
+  function base() { return F.n > 1 ? PR.team : PR.one; }
+  function price() { return rub(base()); }
+  function total() { return rub(base() + (F.utro && Utro.open() ? PR.utro : 0)); }
+  function utroOffer() { var on = !!F.utro; return '<button type="button" class="utrobox" data-act="utrotoggle" aria-pressed="' + on + '"><span class="chk">' + (on ? '✓' : '') + '</span><span><span class="t">Добавить «Новогоднее утро»: записка «Подарки доставлены», бирки на подарки и раскраска с именем ' + esc(clean(F.kids[0].name)) + (F.n > 1 ? ' и остальных' : '') + '. Нужен принтер.</span><span class="p" style="display:block">+' + rub(PR.utro) + '</span></span></button>'; }
   function clean(s, n) { return s.replace(/[⟦⟧]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 16); }
   function toast(t) { document.querySelectorAll('.toast').forEach(function (x) { x.remove(); }); var e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = t; document.body.append(e); setTimeout(function () { e.remove(); }, 3600); }
   function go(s) { S.screen = s; S.arm = ''; S.tried = false; draft(); render(); scrollTo(0, 0); var h = $('h1,h2', app); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); h.style.outline = 'none'; } }
@@ -102,14 +105,14 @@
     },
     pay: function () {
       var demo = !Api.remote || CONFIG.demo;
-      return shell(['preview', 'Назад к началу квеста'], 'Касса', '<h2>Весь квест ' + ['для одного ребёнка', 'для двоих', 'для троих', 'для четверых'][F.n - 1] + '</h2><div class="sum">' + price() + '</div><p>Один платёж, без подписки. Из России: ' + rur(F.n > 1 ? PR.teamRub : PR.oneRub) + '.</p>' +
+      return shell(['preview', 'Назад к началу квеста'], 'Касса', '<h2>Весь квест ' + ['для одного ребёнка', 'для двоих', 'для троих', 'для четверых'][F.n - 1] + '</h2><div class="sum">' + total() + '</div><p>Один платёж, без подписки. Из России: ' + rur((F.n > 1 ? PR.teamRub : PR.oneRub) + (F.utro && Utro.open() ? PR.utroRub : 0)) + '.</p>' +
         '<ul class="plain"><li>' + icon('books') + 'Письмо и ' + F.len + ' карточек</li><li>' + icon('check') + 'Шпаргалка: куда положить, ответы, подсказки, что делать, если игра застряла</li><li>' + icon('plus') + 'Любое задание можно заменить или убрать</li><li>' + icon('star') + (F.n > 1 ? 'Именной диплом каждому' : 'Именной диплом') + '</li><li>' + icon('door') + (F.printer ? 'PDF для печати на A4 и игра с телефона' : 'Игра с телефона и текст, чтобы переписать от руки') + '</li></ul>' +
-        (demo ? '<div class="demo"><b>Демо. Оплата не подключена.</b><br>Деньги не списываются, данные карты не нужны. Кнопка ниже просто открывает результат.</div><button class="btn wide" data-act="paid">Открыть квест (демо)</button>' : '<div class="demo"><b>Оплата картой ещё не подключена.</b><br>Сейчас квест можно открыть по коду.</div>') +
+        (Utro.open() ? utroOffer() : '') + (demo ? '<div class="demo"><b>Демо. Оплата не подключена.</b><br>Деньги не списываются, данные карты не нужны. Кнопка ниже просто открывает результат.</div><button class="btn wide" data-act="paid">Оплатить ' + total() + ' (демо)</button>' : '<div class="demo"><b>Оплата картой ещё не подключена.</b><br>Сейчас квест можно открыть по коду.</div>') +
         '<fieldset><label class="lab" for="code">Есть код от компании?</label><div class="codebox"><input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ABCDE-FGHJK" value="' + esc(S.code) + '"><button class="btn alt" data-act="redeem">Применить</button></div>' + (S.codeErr ? '<p class="err" role="alert">' + esc(S.codeErr) + '</p>' : '') + '</fieldset>');
     },
     result: function () {
       var q = S.quest, tabs = [['cheat', 'Шпаргалка'], ['cards', 'Карточки'], q.printer ? ['print', 'Печать'] : ['copy', 'Переписать']], t = S.tab, b = '', live = !S.example;
-      if (t === 'cheat') b = '<h3>Что сделать до игры</h3>' + View.prep(q) + '<div class="okline">' + icon('check') + '<span>Маршрут проверен: каждая загадка ведёт в одно место, последняя к подарку</span></div>' + (live ? '<p class="small">Задание не подходит? Замените или уберите его. Остальные карточки останутся на месте, проверка пройдёт заново.</p>' : '') + View.cheat(q, live) + View.trouble(q);
+      if (t === 'cheat') b = utroBlock() + '<h3>Что сделать до игры</h3>' + View.prep(q) + '<div class="okline">' + icon('check') + '<span>Маршрут проверен: каждая загадка ведёт в одно место, последняя к подарку</span></div>' + (live ? '<p class="small">Задание не подходит? Замените или уберите его. Остальные карточки останутся на месте, проверка пройдёт заново.</p>' : '') + View.cheat(q, live) + View.trouble(q);
       if (t === 'cards') b = (q.printer || S.example ? '' : '<p><button class="btn alt wide" data-act="pdf">Скачать PDF для печати</button></p>') + '<div class="stack">' + View.letter(q) + q.cards.map(function (c) { return View.card(c, q); }).join('') + View.diplomas(q).join('') + '</div>';
       if (t === 'print') { var sh = View.sheets(q); b = '<p>Листов A4: ' + sh.length + '. Чёрно-белой печати достаточно.' + (q.kids.length < 3 ? ' Карточки разрежьте по пунктиру.' : ' Карточка занимает целый лист, чтобы всем хватило места.') + '</p><p class="small">Комплект ' + q.id + '. Этот номер напечатан на шпаргалке: так видно, что листы и телефон от одного квеста.</p><p><button class="btn wide" data-act="pdf">Скачать PDF для печати</button></p><p class="small">Это файл со всеми карточками. Распечатайте его дома или в копицентре: подойдёт обычная бумага A4 и чёрно-белая печать.</p><div class="sheets">' + sh.map(function (s) { return '<div class="pw">' + s + '</div>'; }).join('') + '</div>'; }
       if (t === 'copy') b = '<p>Перепишите крупно, печатными буквами. Одна бумажка на одну карточку.</p><p><button class="btn alt wide" data-act="copy">Скопировать всё</button></p><div class="stack"><div class="copyc"><h3>Письмо</h3>' + esc(letterText(q)) + '</div>' + q.cards.map(function (c) { return '<div class="copyc"><h3>№ ' + c.n + '</h3><div class="g">' + esc(View.text(c, q)) + '</div></div>'; }).join('') + '</div>';
@@ -121,6 +124,11 @@
         (S.example ? '<div class="go"><button class="btn wide" data-act="new">Собрать свой квест</button></div>' :
           '<div class="go"><h3>Квест сохранён на этом устройстве</h3><p class="small" style="margin-top:6px">' + (inClaude ? 'В этом просмотре он переживёт обновление страницы. Работа без интернета включится на своём сайте.' : 'Откроется после обновления страницы и без интернета.') + ' Хранится в этом браузере до 15 января. Чтобы играть с другого телефона, сохраните PDF во вкладке «' + (q.printer ? 'Печать' : 'Карточки') + '».</p><button class="btn alt wide" data-act="move">' + (S.arm === 'move' ? 'Точно? Маршрут соберётся заново, напечатанное не подойдёт. Нажмите ещё раз' : 'Поменять места или анкету') + '</button>' +
           '<button class="link" data-act="forget">' + (S.arm === 'forget' ? 'Точно удалить? Нажмите ещё раз' : 'Удалить анкету и квест') + '</button></div>'));
+    },
+    utropay: function () {
+      var demo = !Api.remote || CONFIG.demo;
+      return shell(['result', 'Назад к квесту'], 'Касса', '<h2>«Новогоднее утро»</h2><div class="sum">' + rub(PR.utro) + '</div><p>Из России: ' + rur(PR.utroRub) + '.</p><ul class="plain"><li>' + icon('mail') + 'Записка от Деда Мороза «Подарки доставлены»: положить у ёлки утром 1 января</li><li>' + icon('gift') + 'Бирки на подарки с ' + (F.n > 1 ? 'именами' : 'именем') + '</li><li>' + icon('star') + 'Раскраска с ' + (F.n > 1 ? 'именем каждого' : 'именем') + '</li></ul><p class="small">Один PDF для печати на A4, чёрно-белой печати достаточно.</p>' +
+        (demo ? '<div class="demo"><b>Демо. Оплата не подключена.</b><br>Деньги не списываются. Кнопка ниже просто открывает файл.</div><button class="btn wide" data-act="utropaid">Оплатить ' + rub(PR.utro) + ' (демо)</button>' : '<div class="demo"><b>Оплата картой ещё не подключена.</b></div>'));
     },
     feedback: function () {
       var f = S.fb, rates = [['good', 'Понравилось'], ['ok', 'Нормально'], ['bad', 'Не очень']], tg = CONFIG.feedback, remote = !!CONFIG.api;
@@ -266,6 +274,11 @@
   }
   function copy(t, ok) { navigator.clipboard.writeText(t).then(function () { toast(ok); }, function () { toast('Браузер не дал скопировать. Выделите текст вручную.'); }); }
 
+  function utroBlock() {
+    if (S.example) return '';
+    if (F.utroPaid) return '<div class="utrodl"><h3>«Новогоднее утро»</h3><p class="small">Записку положите у ёлки утром 1 января, бирки привяжите к подаркам.</p><button class="btn alt wide" data-act="utro">Скачать PDF: записка, бирки, раскраска</button></div>';
+    return Utro.open() ? '<p class="utroline">Записку «Подарки доставлены», бирки и раскраску с именем можно <button data-go="utropay">добавить до 30 декабря</button>.</p>' : '';
+  }
   var acts = {
     letters: function () { S.example = ''; go('letter'); },
     write: function () { S.tried = true; if (!clean(F.kids[0].name) || !F.kids[0].band) return showErr(); if (!F.first) F.first = TASKS.starters[0]; Api.track('letter_created'); go('ready'); },
@@ -297,7 +310,10 @@
       S.seed = 1 + Math.floor(Math.random() * 1e9);
       work(b, 'Собираем и проверяем…', async function () { try { var m = Api.mask(input()); set(await Api.preview(m.input), m.words); S.token = ''; Api.track('form_done'); go('preview'); } catch (e) { S.fail = e.message.replace('Цепочка не сложилась: ', ''); render(); $('.failbox').scrollIntoView({block: 'center'}); } });
     },
-    paid: function (b) { work(b, 'Открываем…', async function () { try { await unlock(await Api.pay(F.n)); Api.track('paid'); } catch (e) { toast(e.message); } }); },
+    paid: function (b) { work(b, 'Открываем…', async function () { try { F.utroPaid = !!(F.utro && Utro.open()); await unlock(await Api.pay(F.n)); Api.track('paid'); if (F.utroPaid) Api.track('utro_paid'); } catch (e) { toast(e.message); } }); },
+    utrotoggle: function () { F.utro = !F.utro; draft(); var y = scrollY; render(); scrollTo(0, y); },
+    utropaid: function () { F.utroPaid = true; F.utro = true; save(); Api.track('utro_paid'); S.tab = 'cheat'; go('result'); toast('Готово. Файл «Новогоднее утро» в начале шпаргалки.'); },
+    utro: function (b) { saveFile(b, 'novogodnee-utro.pdf', function (btn) { return Pdf.make(Utro.sheets(S.quest), function (i, n) { btn.textContent = 'Готовим лист ' + i + ' из ' + n; }); }); },
     redeem: function (b) {
       var key = box('key'); if (!key) { key = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (x) { return x.toString(16).padStart(2, '0'); }).join(''); box('key', key); }
       work(b, 'Проверяем…', async function () { S.codeErr = ''; try { await unlock(await Api.redeem(S.code, key)); S.code = ''; } catch (e) { S.codeErr = e.message; render(); } });
