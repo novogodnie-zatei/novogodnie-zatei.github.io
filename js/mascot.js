@@ -25,3 +25,23 @@
   w.querySelector('.sem-q').onclick = function (e) { var i = e.target.dataset && e.target.dataset.q; if (i == null) return; ans.innerHTML = '<p class="sem-you">' + QA[i][0] + '</p><p class="sem-say">' + QA[i][1] + '</p>'; ans.scrollIntoView({block: 'nearest'}); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { toggle(false); btn.focus(); } });
 })();
+/* Шапка: вместо надписи лапка снегиря, меню прячется в бургер на телефоне. */
+(function () {
+  var top = document.querySelector('.top'); if (!top || top.dataset.menu) return; top.dataset.menu = 1;
+  var logo = top.querySelector('.logo'), nav = top.querySelector('.nav');
+  if (logo) {
+    logo.setAttribute('aria-label', 'Новогодние затеи, на главную');
+    logo.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 23V36"/><path d="M20 23L9 8"/><path d="M20 23L20 5"/><path d="M20 23L31 8"/></g></svg>';
+  }
+  if (!nav) return;
+  nav.id = nav.id || 'mainNav';
+  var b = document.createElement('button');
+  b.className = 'burger'; b.type = 'button'; b.setAttribute('aria-controls', nav.id); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Меню');
+  b.innerHTML = '<i></i><i></i><i></i>';
+  nav.parentNode.insertBefore(b, nav);
+  function set(open) { top.classList.toggle('open', open); b.setAttribute('aria-expanded', open); }
+  b.onclick = function () { set(!top.classList.contains('open')); };
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && top.classList.contains('open')) { set(false); b.focus(); } });
+  document.addEventListener('click', function (e) { if (!top.contains(e.target)) set(false); });
+})();
