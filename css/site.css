@@ -101,3 +101,12 @@ a.tile:hover h3{text-decoration:underline;text-underline-offset:4px}
 .hi{position:absolute;right:96px;top:-64px;background:#fff;color:var(--ink);font:400 26px/1 Hand,cursive;padding:8px 14px;border-radius:16px 16px 4px 16px;box-shadow:inset 0 0 0 2px var(--ink);opacity:0;animation:hi 3.2s ease 1.3s both;z-index:3}
 @keyframes hi{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hero .bird.pop,.hero .bird.pop .d,.hi{animation:none}.hi{display:none}}
+
+/* компактно на телефоне */
+@media (max-width:859px){
+  .page .hero .capt{display:none}
+  .page .hero #sample{max-height:250px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .page .hero .hgrid{padding-bottom:60px}
+  .steps{grid-template-columns:1fr 1fr;gap:10px}
+  .steps li{padding:12px;font-size:15px}
+}
