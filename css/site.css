@@ -67,3 +67,37 @@ a.tile:hover h3{text-decoration:underline;text-underline-offset:4px}
 .foot{background:var(--deep);color:#e3f2f6;padding:24px 0 30px;font-size:15px}
 .foot .wrapw{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
 .foot a{color:#fff;font-weight:600;text-underline-offset:4px}
+
+/* Семёныч */
+.sem{position:fixed;right:14px;bottom:14px;z-index:25;font-size:16px}
+.sem-btn{display:flex;align-items:center;gap:6px;background:#fff;border:0;border-radius:999px;padding:4px 16px 4px 4px;box-shadow:0 4px 0 var(--ink),inset 0 0 0 2px var(--ink);font-weight:700;color:var(--ink);cursor:pointer}
+.sem-btn svg{width:54px;height:54px}
+.sem-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink),inset 0 0 0 2px var(--ink)}
+.sem-box{position:absolute;right:0;bottom:76px;width:min(340px,calc(100vw - 28px));max-height:min(520px,70vh);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 0 0 2px var(--ink);overflow:hidden}
+.sem-box[hidden]{display:none}
+.sem-head{display:flex;align-items:baseline;gap:8px;padding:12px 14px;background:var(--red);color:#fff}
+.sem-head b{font:400 18px Dela,sans-serif}.sem-head span{font-size:14px;opacity:.9}
+.sem-x{margin-left:auto;background:none;border:0;color:#fff;font-size:28px;line-height:1;width:40px;height:40px;cursor:pointer}
+.sem-body{padding:12px 14px 14px;overflow:auto}
+.sem-say{background:var(--ice2);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:0 0 10px}
+.sem-you{background:var(--folder);border-radius:14px 14px 4px 14px;padding:8px 12px;margin:0 0 8px auto;width:fit-content;max-width:85%;font-weight:600}
+.sem-q{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sem-q button{background:#fff;border:0;box-shadow:inset 0 0 0 2px var(--ink);border-radius:999px;padding:8px 12px;font-weight:600;font-size:14.5px;color:var(--ink);cursor:pointer;min-height:40px}
+.sem-q button:hover{background:var(--ice2)}
+.sem-own{margin:4px 0 0;font-size:15px;color:var(--soft)}.sem-own a{color:var(--ink);font-weight:700}
+@media print{.sem{display:none}}
+
+/* главная: возраст, снег, снегирь выпрыгивает и машет */
+.hero .age{margin:-6px 0 14px;font:400 18px/1.2 Hand,cursive;font-size:24px;color:var(--folder);transform:rotate(-2deg)}
+.zt-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.zt-snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,110vh,0)}}
+.hero .hgrid{position:relative;z-index:1}
+.hero .bird.pop{animation:popup .9s cubic-bezier(.3,1.6,.5,1) .5s both;transform-origin:50% 100%}
+.hero .bird.pop .d{transform-box:fill-box;transform-origin:85% 15%;animation:wave .45s ease-in-out 1.5s 4 alternate}
+@keyframes popup{0%{transform:translateY(90px) scale(.4);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes wave{from{transform:rotate(0)}to{transform:rotate(-38deg)}}
+.hero .folder{position:relative}
+.hi{position:absolute;right:96px;top:-64px;background:#fff;color:var(--ink);font:400 26px/1 Hand,cursive;padding:8px 14px;border-radius:16px 16px 4px 16px;box-shadow:inset 0 0 0 2px var(--ink);opacity:0;animation:hi 3.2s ease 1.3s both;z-index:3}
+@keyframes hi{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero .bird.pop,.hero .bird.pop .d,.hi{animation:none}.hi{display:none}}
