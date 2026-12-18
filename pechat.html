@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бесплатно распечатать · Новогодние затеи</title>
+<meta name="description" content="Бесплатные новогодние листы A4: именной диплом помощника Деда Мороза, набор агента с шифром, раскраски «Зима с Семёнычем» и бланк письма Деду Морозу. PDF прямо в браузере.">
+<meta property="og:title" content="Бесплатно распечатать · Новогодние затеи">
+<meta property="og:description" content="Бесплатные новогодние листы A4: именной диплом помощника Деда Мороза, набор агента с шифром, раскраски «Зима с Семёнычем» и бланк письма Деду Морозу. PDF прямо в браузере.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://novogodnie-zatei.by/pechat.html">
+<meta property="og:image" content="https://novogodnie-zatei.by/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a3643">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/site.css?v=33">
+<link rel="stylesheet" href="css/pechat-fonts.css">
+<style>
+.pc-jump{display:flex;flex-wrap:wrap;gap:10px}
+.pc-jump a{color:#fff;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7);text-decoration:none}
+.pc-jump a:hover{background:rgba(255,255,255,.12)}
+.pc-sec{scroll-margin-top:12px}
+.pc-alt{background:#f4fafc}
+.pc-grid{display:grid;gap:22px;align-items:start}
+@media(min-width:900px){.pc-grid{grid-template-columns:minmax(300px,380px) 1fr}}
+.pc-form{display:flex;flex-direction:column;gap:12px}
+#d-kids{display:flex;flex-direction:column;gap:12px}
+.pc-kid{border:0;margin:0;padding:14px;border-radius:16px;background:var(--ice2);display:grid;gap:10px;grid-template-columns:1fr 104px}
+.pc-kid .pc-f-name,.pc-kid .pc-f-nom,.pc-kid .pc-f-own,.pc-kid .pc-kid-acts{grid-column:1/-1}
+.pc-kid .pc-f-name{grid-column:1}
+.pc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pc-f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+.pc-f input,.pc-f select{font:inherit;font-weight:400;font-size:17px;min-height:48px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.pc-kid-acts{display:flex;gap:18px;flex-wrap:wrap}
+.pc-link{background:none;border:0;padding:6px 0;min-height:40px;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
+.pc-add{align-self:flex-start}
+.pc-check{display:flex;gap:10px;align-items:center;font-size:16px;min-height:40px}
+.pc-check input{width:22px;height:22px;accent-color:var(--red)}
+.pc-warn{margin:0;color:#97132a;font-size:15px;font-weight:600}.pc-warn:empty{display:none}
+.pc-note{margin:0;font-size:15px;color:var(--ok,#1c6b4a);font-weight:600;min-height:1.2em}
+.pc-acts{display:flex;flex-wrap:wrap;gap:10px}
+.pc-acts .btn{min-height:50px;padding:10px 20px;font-size:17px}
+.pc-seg{display:inline-flex;border-radius:14px;box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden;align-self:flex-start}
+.pc-seg button{font:inherit;font-weight:700;border:0;background:#fff;color:var(--ink);padding:10px 18px;min-height:48px;cursor:pointer}
+.pc-seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pc-ul{margin:0;padding-left:1.2em}.pc-ul li{padding:2px 0}
+.pc-more{margin:0;font-size:15px}
+.pc-bridge{margin-top:6px;padding:16px;border-radius:16px;background:#fdeecb;box-shadow:inset 0 0 0 2px var(--ink)}
+.pc-bridge p{margin:4px 0 12px;font-size:16px}
+.pc-sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;min-height:220px}
+.pc-th{position:relative;display:block;padding:0;border:0;border-radius:6px;background:#fff;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 1px #c9d6da,0 6px 16px rgba(10,54,67,.16)}
+.pc-th:hover{box-shadow:0 0 0 2px var(--ink),0 8px 20px rgba(10,54,67,.22)}
+.pc-host{transform-origin:0 0;pointer-events:none}
+.pc-n{position:absolute;right:6px;bottom:6px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.pc-big{border:0;padding:0;border-radius:14px;width:min(820px,96vw);max-height:96vh;background:#fff}
+.pc-big::backdrop{background:rgba(6,34,43,.7)}
+.pc-big-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:8px;background:var(--ink);color:#fff}
+.pc-big-bar button{font:700 22px/1 Golos,sans-serif;width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.pc-big-bar button[disabled]{opacity:.35;cursor:default}
+.pc-big-n{flex:1;text-align:center;font-weight:700}
+.pc-big-body{overflow:hidden;margin:0 auto}
+.pc-print{position:fixed;right:0;bottom:0;width:0;height:0;border:0}
+</style>
+</head>
+<body class="page">
+<header class="top"><div class="wrapw"><a class="logo" href="index.html">Новогодние <span>затеи</span></a><nav class="nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="zatei.html" aria-current="page">Затеи</a><a href="help.html">Помощь</a></nav></div></header>
+<main>
+<section class="intro"><div class="wrapw">
+  <h1>Бесплатно распечатать</h1>
+  <p class="lead">Листы A4 с нашими героями. Впишите имя, посмотрите и скачайте PDF или сразу отправьте на принтер. Ничего не нужно регистрировать, имена никуда не уходят.</p>
+  <nav class="pc-jump" aria-label="Листы"><a href="#diplom">Диплом</a><a href="#nabor">Набор агента</a><a href="#raskraski">Раскраски</a><a href="#pismo">Письмо Деду Морозу</a></nav>
+</div></section>
+
+<section class="sec pc-sec" id="diplom"><div class="wrapw">
+  <h2>Диплом помощника Деда Мороза</h2>
+  <p class="sub">Именной, со званием под возраст. Сразу на всех детей: каждому свой лист.</p>
+  <div class="pc-grid">
+    <div class="pc-form">
+      <div id="d-kids"></div>
+      <button class="pc-link pc-add" id="d-add" type="button">+ Ещё ребёнок</button>
+      <label class="pc-check"><input type="checkbox" id="d-blank"> Добавить пустой бланк, чтобы вписать от руки</label>
+      <p class="pc-warn" id="d-warn" role="status"></p>
+      <div class="pc-acts"><button class="btn" id="d-pdf" type="button">Скачать PDF</button><button class="btn alt" id="d-print" type="button">Распечатать</button><button class="btn alt" id="d-pic" type="button">Картинкой</button></div>
+  <p class="pc-note" id="d-note" role="status"></p>
+    </div>
+    <div class="pc-sheets" id="d-sheets" aria-label="Как выглядят листы"></div>
+  </div>
+</div></section>
+
+<section class="sec pc-sec pc-alt" id="nabor"><div class="wrapw">
+  <h2>Набор агента</h2>
+  <p class="sub">Удостоверение, клятва, шифровальная карта и тайное послание от Деда Мороза. Три листа. Для малышей вместо букв — фигурки и действия.</p>
+  <div class="pc-grid">
+    <div class="pc-form">
+      <div class="pc-seg" id="n-age" role="group" aria-label="Возраст"><button type="button" data-v="young" aria-pressed="false">3–6 лет</button><button type="button" data-v="old" aria-pressed="true">7–14 лет</button></div>
+      <ul class="pc-ul" id="n-what"><li>Удостоверение складывается пополам, внутрь — рисунок или фото.</li><li>Шифровка на третьем листе: разгадайте, что пишет Дед Мороз.</li><li>Ответ можно зашифровать и спрятать под ёлку.</li></ul>
+      <div class="pc-acts"><button class="btn" id="n-pdf" type="button">Скачать PDF</button><button class="btn alt" id="n-print" type="button">Распечатать</button></div>
+  <p class="pc-note" id="n-note" role="status"></p>
+      <p class="pc-more">Агентское имя для удостоверения — <a href="imya.html">узнать за две кнопки</a>.</p>
+    </div>
+    <div class="pc-sheets" id="n-sheets" aria-label="Как выглядят листы"></div>
+  </div>
+</div></section>
+
+<section class="sec pc-sec" id="raskraski"><div class="wrapw">
+  <h2>Раскраски «Зима с Семёнычем»</h2>
+  <p class="sub">Пять больших сюжетов, в каждом спрятано задание: посчитать снежки, найти одинаковые шары, соединить точки. На последнем листе — ответы для взрослых.</p>
+  <div class="pc-grid">
+    <div class="pc-form">
+      <label class="pc-check"><input type="checkbox" id="r-ans" checked> С листом ответов</label>
+      <div class="pc-acts"><button class="btn" id="r-pdf" type="button">Скачать PDF</button><button class="btn alt" id="r-print" type="button">Распечатать</button></div>
+  <p class="pc-note" id="r-note" role="status"></p>
+    </div>
+    <div class="pc-sheets" id="r-sheets" aria-label="Как выглядят листы"></div>
+  </div>
+</div></section>
+
+<section class="sec pc-sec pc-alt" id="pismo"><div class="wrapw">
+  <h2>Письмо Деду Морозу</h2>
+  <p class="sub">Бланк, который ребёнок заполняет сам. Для малышей — обвести, нарисовать и приложить ладошку, для старших — фразы, рисунок и P.S.</p>
+  <div class="pc-grid">
+    <div class="pc-form">
+      <div class="pc-seg" id="p-age" role="group" aria-label="Возраст"><button type="button" data-v="young" aria-pressed="false">3–6 лет</button><button type="button" data-v="old" aria-pressed="true">7–14 лет</button></div>
+      <div class="pc-acts"><button class="btn" id="p-pdf" type="button">Скачать PDF</button><button class="btn alt" id="p-print" type="button">Распечатать</button></div>
+  <p class="pc-note" id="p-note" role="status"></p>
+      <div class="pc-bridge"><b>Ответ приходит от Деда Мороза</b><p>Когда письмо готово, напишите именной ответ с похвалой. Если ребёнок задал вопрос, его можно вписать, и Дед Мороз ответит.</p><a class="btn" href="kvest.html#letter">Написать ответ</a></div>
+    </div>
+    <div class="pc-sheets" id="p-sheets" aria-label="Как выглядит лист"></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrapw">
+  <h2>Как печатать</h2>
+  <ul class="pc-ul"><li>Бумага A4, масштаб 100% или «по размеру страницы». Поля принтер оставит сам.</li><li>Раскраски и бланки хорошо выходят и на чёрно-белом принтере.</li><li>Диплом лучше на плотной бумаге: 160–200 г/м².</li><li>Нет принтера? Скачайте PDF и распечатайте в любом копицентре.</li></ul>
+  <p style="margin-top:18px">Хотите настоящее задание для агента? Есть <a href="kvest.html">квест по дому</a>. <a href="zatei.html">Все затеи</a></p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrapw"><span>Новогодние затеи</span><a href="zatei.html">Все затеи</a><a href="help.html">Помощь</a><a data-mail href="#">почта</a><a data-tg href="#">Telegram</a></div></footer>
+
+<dialog class="pc-big" id="pc-big" aria-label="Лист крупно">
+  <div class="pc-big-bar"><button type="button" class="pc-prev" aria-label="Предыдущий лист">‹</button><span class="pc-big-n"></span><button type="button" class="pc-next" aria-label="Следующий лист">›</button><button type="button" class="pc-x" aria-label="Закрыть">×</button></div>
+  <div class="pc-big-body"></div>
+</dialog>
+<script src="config.js"></script>
+<script src="js/figart.js"></script>
+<script src="js/site.js?v=33"></script>
+<script src="js/mascot.js?v=33"></script>
+<script src="js/pz.js?v=1"></script>
+<script src="js/pechat.js?v=1"></script>
+</body>
+</html>
