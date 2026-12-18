@@ -14,6 +14,8 @@ p{margin:0 0 .7em}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+html :is(input,select,textarea):focus,html :is(input,select,textarea):focus-visible{outline:none;border-color:var(--red)}
+html :is(input,select,textarea)[aria-invalid=true]{border-color:var(--red)}
 .night :focus-visible,.hero :focus-visible{outline-color:#fff}
 [hidden]{display:none!important}
 .ic{width:1em;height:1em;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
