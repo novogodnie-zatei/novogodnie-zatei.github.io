@@ -286,7 +286,7 @@ td:first-child .ic{font-size:24px}
 @media print{body{background:#fff}#app,#play{display:none!important}#print{display:block}#print .sheet{break-after:page;break-inside:avoid;zoom:.9995}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* игра с телефона */
-#play{position:fixed;inset:0;z-index:20;background:var(--night);overflow:auto;padding:14px 0 30px}
+#play{position:fixed;inset:0;z-index:30;background:var(--night);overflow:auto;padding:14px 0 30px}
 #play .card,#play .letter,#play .diploma{animation:drop .35s ease-out}
 @keyframes drop{from{transform:translateY(-24px) rotate(-2deg);opacity:0}}
 #play .where{color:#fff;font-size:20px;font-weight:600;margin:14px 0}
