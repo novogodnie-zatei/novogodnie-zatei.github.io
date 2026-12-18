@@ -3,7 +3,7 @@
 var CONFIG = {
   api: '',
   demo: true,
-  prices: {one: 14.9, team: 18.9, oneRub: 390, teamRub: 490, code: 11.9, pack: 30},
+  prices: {one: 14.9, team: 18.9, oneRub: 390, teamRub: 490, code: 11.9, pack: 30, utro: 4.9, utroRub: 160},
   metrika: 0,          /* номер счётчика Яндекс Метрики, 0 = без статистики */
   email: 'hello@novogodnie-zatei.by', /* почта для связи на страницах */
   contact: '',         /* почта или ссылка для компаний */
