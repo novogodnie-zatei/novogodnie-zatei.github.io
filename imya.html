@@ -16,7 +16,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .paper :focus-visible{outline-color:var(--red)}
 [hidden]{display:none!important}
-.wrap{width:min(100% - 32px,760px);margin-inline:auto;padding:22px 0 48px;position:relative}
+.wrap{width:min(100% - 32px,760px);margin-inline:auto;padding:22px 0 150px;position:relative;z-index:1}
+body{display:grid;align-content:center;position:relative}
+.ground{position:absolute;left:0;right:0;bottom:0;height:130px;pointer-events:none}
+.flakes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
 .brand{font-weight:600;font-size:15px;opacity:.9;margin-bottom:18px}
 .lead{font-size:18px;max-width:30em;margin:12px 0 0}
 .bird{position:absolute;right:6px;top:-86px;width:84px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible;z-index:2}
@@ -60,6 +63,7 @@ footer a{color:#fff}
 @media(min-width:700px){.paper{padding:30px 28px 26px}.folder{padding:22px}.bird{width:104px;top:-106px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
+<svg class="flakes" aria-hidden="true" id="flakes"></svg>
 <div class="wrap">
   <div class="brand"><a href="index.html" style="color:#fff">Новогодние затеи</a> · Отдел Деда Мороза</div>
   <h1>Узнай своё агентское имя</h1>
@@ -99,11 +103,13 @@ footer a{color:#fff}
   <p class="priv">Мы не спрашиваем имя: только первую букву и месяц. Ничего не сохраняем и не отправляем. В сообщении «Поделиться» уходит только агентское имя.</p>
   <footer>Агенту нужно настоящее задание? У Семёныча есть <a href="kvest.html">квест по дому</a>. <a href="zatei.html">Все затеи</a></footer>
 </div>
+<svg class="ground" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q240 30 480 62T960 58T1440 50V130H0Z" fill="#e6f4f8"/><path d="M0 92Q300 60 620 88T1440 80V130H0Z" fill="#fff"/></svg>
 <script>
 {
 const A={'А':'Арктический','Б':'Бесшумный','В':'Вьюжный','Г':'Главный','Д':'Дозорный','Е':'Ежевичный','Ё':'Ёлочный','Ж':'Жемчужный','З':'Звёздный','И':'Искристый','І':'Искристый','К':'Космический','Л':'Ледяной','М':'Морозный','Н':'Ночной','О':'Отважный','П':'Пушистый','Р':'Румяный','С':'Серебряный','Т':'Тайный','У':'Уютный','Ф':'Фантастический','Х':'Хрустальный','Ц':'Цветной','Ч':'Честный','Ш':'Шустрый','Щ':'Щедрый','Э':'Электрический','Ю':'Юркий','Я':'Янтарный'};
 const M=[['Январь','Снегирь'],['Февраль','Ключ'],['Март','Компас'],['Апрель','Фонарь'],['Май','Шифр'],['Июнь','Маяк'],['Июль','Вихрь'],['Август','Филин'],['Сентябрь','Барс'],['Октябрь','Енот'],['Ноябрь','Медведь'],['Декабрь','Пингвин']];
 const SITE='novogodnie-zatei.by';
+{let r=3,o='';const R=()=>(r=r*16807%2147483647)/2147483647;for(let i=0;i<60;i++)o+=`<circle cx="${(R()*100).toFixed(1)}%" cy="${(R()*85).toFixed(1)}%" r="${(1+R()*2.6).toFixed(1)}" fill="#fff"/>`;document.getElementById('flakes').innerHTML=o}
 const $=i=>document.getElementById(i);
 let st={letter:null,team:[]};
 $('letters').innerHTML=Object.keys(A).map(l=>`<button class="key" type="button" data-l="${l}" aria-label="Буква ${l}">${l}</button>`).join('');
