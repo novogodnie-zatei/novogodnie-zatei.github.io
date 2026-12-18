@@ -24,6 +24,11 @@
   var FLOOR = ['boot', 'rug'];   // на полу: кошка утащит, малыш потянет в рот
   function careful() { return !!clean(F.pet) || F.kids.slice(0, F.n).some(function (k) { return k.band === 3; }); }
   function ownText() { var t = clean(F.praise.text, 120); return t && !/[.!?…]$/.test(t) ? t + '.' : t; }
+  function replyText() {   // вопрос из письма ребёнка и ответ Деда Мороза: попадают в письмо, только если заполнены оба
+    var q = clean(F.praise.ask || '', 60).replace(/[\s?.!…]+$/, ''), r = clean(F.praise.reply || '', 120);
+    if (!q || !r) return '';
+    return 'Ты спрашиваешь: «' + q.charAt(0).toUpperCase() + q.slice(1) + '?» ' + r.charAt(0).toUpperCase() + r.slice(1) + (/[.!?…]$/.test(r) ? '' : '.');
+  }
   function set(raw, words) { S.raw = raw; S.words = words; S.quest = Api.fill(raw, words); }
   function seg(name, items, val, cls) {
     return '<div class="seg ' + (cls || '') + '" role="group">' + items.map(function (i) { return '<button type="button" id="' + name + '-' + i[0] + '" data-set="' + name + '" data-v="' + i[0] + '" aria-pressed="' + (Array.isArray(val) ? val.indexOf(i[0]) >= 0 : String(val) === String(i[0])) + '">' + (i[2] ? icon(i[2]) : '') + i[1] + '</button>'; }).join('') + '</div>';
@@ -46,11 +51,11 @@
       err(!clean(k.name), 'Напишите имя, так ребёнок поймёт, что письмо ему.') + err(twin, 'Имена совпали. Добавьте букву или прозвище, например «Саша Б.», чтобы дети не перепутали задания.') + '</fieldset>';
   }
   function freeLetter() {
-    var k = F.kids[0], T = THEME.free[k.band], v = function (s) { return s.replace('{n}', clean(k.name)); }, own = ownText();
+    var k = F.kids[0], T = THEME.free[k.band], v = function (s) { return s.replace('{n}', clean(k.name)); }, own = ownText(), rep = replyText();
     var ps = THEME.praise.filter(function (p) { return F.praise.ids.indexOf(p.id) >= 0; });
     ps = k.band === 3 && ps.length ? ['Я знаю: ' + ps.map(function (p) { return p.say; }).join(', ').replace(/, ([^,]*)$/, ' и $1') + '. Молодец!'] : ps.map(function (p) { return p.text; });
     var first = F.first || TASKS.starters[0];
-    return {band: k.band, hello: v(T.hello), body: T.start.concat(ps.length || own ? ps : T.plain, own ? 'И ещё я знаю вот что: ' + own : [], T.end), lead: T.lead, riddle: P[first]['r' + k.band], place: first};
+    return {band: k.band, hello: v(T.hello), body: T.start.concat(ps.length || own ? ps : T.plain, own ? 'И ещё я знаю вот что: ' + own : [], rep || [], T.end), lead: T.lead, riddle: P[first]['r' + k.band], place: first};
   }
 
   /* ---------- экраны ---------- */
@@ -61,6 +66,9 @@
       return shell(['home', 'О квесте'], 'Почта Деда Мороза', '<h2>Бесплатное письмо от Деда Мороза</h2><p>Без регистрации. Хватит одной минуты.</p>' + kidName(0, 'Имя ребёнка') + '<fieldset><legend>Возраст</legend>' + ages(0) + '</fieldset>' +
         '<fieldset><legend>За что похвалить <span>до трёх, можно пропустить</span></legend>' + seg('praise', THEME.praise.map(function (p) { return [p.id, p.label]; }), F.praise.ids, 'chips') + '</fieldset>' +
         '<fieldset><label class="lab" for="own">Своими словами <span>по желанию</span></label><input type="text" id="own" maxlength="120" autocomplete="off" value="' + esc(F.praise.text) + '" placeholder="ты больше не боишься темноты"><p class="small" style="margin-top:8px">В письме будет: «И ещё я знаю вот что: …»</p></fieldset>' +
+        '<fieldset><label class="lab" for="ask">Вопрос из письма ребёнка <span>по желанию</span></label><input type="text" id="ask" maxlength="60" autocomplete="off" value="' + esc(F.praise.ask || '') + '" placeholder="а олени правда умеют летать">' +
+        '<label class="lab" for="reply" style="margin-top:12px">Ответ Деда Мороза</label><input type="text" id="reply" maxlength="120" autocomplete="off" value="' + esc(F.praise.reply || '') + '" placeholder="Умеют, но только в новогоднюю ночь, когда светят звёзды">' +
+        '<p class="small" style="margin-top:8px">В письме будет: «Ты спрашиваешь: …?» и ваш ответ. Без ответа вопрос в письмо не попадёт.</p></fieldset>' +
         '<div class="go"><button class="btn wide" data-act="write">Написать письмо</button><p class="small" style="margin-top:14px">' + privacy + '</p></div>');
     },
     ready: function () {
@@ -376,7 +384,7 @@
   document.addEventListener('input', function (e) {
     var t = e.target; if (t.dataset.name) F.kids[+t.dataset.name].name = t.value;
     if (t.id === 'fbage') S.fb.age = t.value; if (t.id === 'fbtext') S.fb.text = t.value; if (t.id === 'fbcontact') S.fb.contact = t.value;
-    if (t.id === 'own') F.praise.text = t.value; if (t.id === 'code') S.code = t.value;
+    if (t.id === 'own') F.praise.text = t.value; if (t.id === 'ask') F.praise.ask = t.value; if (t.id === 'reply') F.praise.reply = t.value; if (t.id === 'code') S.code = t.value;
     if (t.id === 'pet') { F.pet = t.value; $('#petkind').hidden = !clean(t.value); }
     draft();
   });
