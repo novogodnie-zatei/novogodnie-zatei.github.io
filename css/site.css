@@ -1,18 +1,36 @@
 /* Общие страницы: главная, затеи, помощь. Цвета и шрифты те же, что в квесте. */
 .top{background:var(--deep);color:#fff;position:sticky;top:0;z-index:20}
 .top .wrapw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
-.logo{font:400 19px/1 Dela,sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.logo{font:400 19px/1 Dela,sans-serif;color:var(--folder);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px}
 .logo span{color:var(--folder)}
+.logo svg{width:32px;height:32px;transform:rotate(-12deg)}
+.logo:hover{background:rgba(255,255,255,.1)}
 .nav{display:flex;gap:4px}
 .nav a{color:#e3f2f6;text-decoration:none;font-weight:600;font-size:16px;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover{background:rgba(255,255,255,.1)}
 .nav a[aria-current]{background:#fff;color:var(--ink)}
-@media (max-width:520px){.logo{font-size:15px;line-height:1.05}.logo span{display:block}.nav a{font-size:15px;padding:10px 9px}}
+.burger{display:none}
+@media (max-width:759px){
+  .top .wrapw{position:relative}
+  .burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;background:none;border:0;border-radius:12px;cursor:pointer}
+  .burger i{display:block;height:3px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+  .top.open .burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .top.open .burger i:nth-child(2){opacity:0}
+  .top.open .burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .nav{display:none;position:absolute;right:0;top:100%;flex-direction:column;gap:2px;min-width:200px;padding:8px;background:var(--deep);border-radius:0 0 16px 16px;box-shadow:0 12px 24px rgba(0,0,0,.3)}
+  .top.open .nav{display:flex}
+  .nav a{font-size:18px;padding:12px 14px}
+}
 
 .page{background:var(--paper);color:var(--ink)}
 .intro{background:linear-gradient(#0a3643,#12596b 70%,#1b7285);color:#fff;padding:34px 0 40px}
 .intro h1{margin:0 0 14px;max-width:16ch;line-height:1.05}
 .intro .lead{font-size:19px;max-width:38ch;margin:0 0 22px;color:#e6f4f8}
+.hero .lead{max-width:40ch}
+.pros{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px;font-size:17px;color:#e6f4f8}
+.pros li{padding-left:28px;position:relative}
+.pros li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:7px;border:solid var(--folder);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.pros b{color:#fff}
 .intro .cta{display:flex;flex-wrap:wrap;gap:12px}
 .intro .cta .btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 
@@ -110,3 +128,17 @@ a.tile:hover h3{text-decoration:underline;text-underline-offset:4px}
   .steps{grid-template-columns:1fr 1fr;gap:10px}
   .steps li{padding:12px;font-size:15px}
 }
+
+/* интро: тёмный экран, снегирь прыгает 2–3 секунды */
+.intro-on body{overflow:hidden}
+.zt-intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 45%,#12596b,#0a3643 60%,#06242d);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:opacity .5s}
+.zt-intro.out{opacity:0;pointer-events:none}
+.zt-hop{animation:hop .62s cubic-bezier(.3,0,.4,1) .15s 4 both}
+.zt-hop .ib{width:150px;height:150px;display:block}
+.zt-hop .ib .d{transform-box:fill-box;transform-origin:85% 15%;animation:wave .31s ease-in-out .15s 8 alternate}
+.zt-shadow{width:90px;height:12px;border-radius:50%;background:rgba(0,0,0,.35);margin-top:-6px;animation:shad .62s cubic-bezier(.3,0,.4,1) .15s 4 both}
+.zt-name{margin-top:26px;font:400 26px/1 Dela,sans-serif;color:#fff;opacity:0;animation:fadein .6s ease 1s both}
+.zt-name span{color:var(--folder)}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.06,.94)}15%{transform:translateY(0) scale(1)}50%{transform:translateY(-70px) scale(.97,1.04)}85%{transform:translateY(0) scale(1)}}
+@keyframes shad{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.5}}
+@keyframes fadein{to{opacity:1}}
