@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Бинго за новогодним столом</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Бесплатное новогоднее бинго для семейного застолья: 8 карточек, версия с картинками для малышей. Печатайте на A4."><link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/fonts.css"><style>
+@page{size:A4;margin:10mm}
+*{box-sizing:border-box}body{margin:0;font:11pt/1.4 Golos,sans-serif;color:#10262e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{page-break-after:always;height:277mm;display:flex;flex-direction:column;gap:7mm}
+.page:last-child{page-break-after:auto}
+h1,h2,.dela{font-family:Dela,sans-serif;font-weight:400;margin:0;line-height:1.05}
+h1{font-size:30pt}h2{font-size:15pt}
+.card{flex:none;height:131mm;overflow:hidden;border:2.2pt solid #10262e;border-radius:5mm;padding:4mm 5mm 5mm;display:flex;flex-direction:column;position:relative}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;margin-bottom:3mm}
+.head .t{font-family:Dela;font-size:14pt}.head .n{font-size:10pt;font-weight:600}
+.who{font-size:11pt;font-weight:600}.who span{display:inline-block;width:45mm;border-bottom:1pt solid #10262e}
+.grid{flex:none;height:106mm;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));border:1.6pt solid #10262e;border-radius:2mm;overflow:hidden}
+.cell{border-right:1pt solid #10262e;border-bottom:1pt solid #10262e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5mm;text-align:center;font-size:9.8pt;line-height:1.13;font-weight:600;gap:1.2mm;min-height:0;overflow:hidden}
+.cell:nth-child(4n){border-right:0}.cell:nth-child(n+13){border-bottom:0}
+.cell svg{width:12.5mm;height:12.5mm;fill:none;stroke:#10262e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.kids .cell svg{width:22mm;height:22mm}
+.f{fill:#bfe3ee}.k{fill:#10262e}.w{fill:#fff}.r{fill:#ee5f6f}.y{fill:#f8c95c}.g{stroke:#1c6b4a}
+.bird{position:absolute;right:5mm;top:-9mm;width:16mm;height:16mm;background:#fff}
+.rules{border:2.2pt solid #10262e;border-radius:5mm;padding:7mm 8mm}
+.rules ol{margin:2mm 0 0;padding-left:5mm}.rules li{margin:1.5mm 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.box{background:#e6f4f8;border-radius:4mm;padding:5mm 6mm}
+.box h2{margin-bottom:2mm}
+.small{font-size:9.5pt;color:#48606a}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top svg{width:30mm;height:30mm}
+.foot{margin-top:auto;font-size:9pt;color:#48606a;display:flex;justify-content:space-between}
+@media screen{body{background:#0f4c5c;margin:0;padding:0 0 40px}
+.bar{position:sticky;top:0;z-index:2;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;background:#0a3643;color:#fff;font:600 16px Golos,sans-serif}
+.bar a{color:#fff}.bar b{font:400 18px Dela,sans-serif}
+.bar button{min-height:48px;padding:10px 22px;border:0;border-radius:14px;background:#d0213a;color:#fff;font:700 17px Golos,sans-serif;box-shadow:0 5px 0 #97132a;cursor:pointer}
+.sheets{overflow-x:auto;padding:20px 12px}
+.page{width:190mm;margin:0 auto 20px;background:#fff;padding:10mm;box-sizing:content-box;box-shadow:0 8px 24px rgba(0,0,0,.3);border-radius:4px}}
+@media print{.bar{display:none}}
+</style></head><body><div class="bar"><a href="zatei.html">← Все затеи</a><b>Бинго за новогодним столом</b><button onclick="print()">Распечатать</button></div><div class="sheets" id="sheets">
+<script src="js/icons.js"></script><script src="js/bingo-icons.js"></script><script>
+var EV=["Кто-то сказал «С наступающим!»", "Упала вилка или ложка", "Кто-то ищет пульт", "Позвонили родные по видео", "Кто-то сфотографировал стол", "Кто-то почистил мандарин", "На ком-то колпак или ободок", "«Больше не могу есть!» — и ест дальше", "Кто-то запел", "«А вот в моём детстве…»", "Кто-то чихнул", "Снаружи бахнул салют", "«Сколько до Нового года?»", "Кто-то потерял телефон и нашёл", "Кто-то кого-то обнял", "Кто-то сказал тост", "Попросили передать салат", "Кто-то смеётся до слёз", "Включили новогоднюю песню", "Кто-то зевнул", "Вспомнили смешной случай года", "«Это последний кусочек!»", "Кто-то посмотрел на часы", "«Как быстро пролетел год!»", "Кто-то назвал не тот год", "«А подарки когда?»", "Кто-то танцует", "Что-то забыли в холодильнике", "Кто-то сфотографировал ёлку", "Кто-то сказал «Дед Мороз»"], CARDS=[[6, 10, 18, 11, 22, 24, 14, 19, 27, 13, 9, 16, 29, 4, 15, 1], [29, 26, 21, 20, 17, 3, 16, 19, 30, 2, 13, 28, 14, 12, 24, 11], [13, 30, 5, 18, 15, 23, 1, 7, 6, 22, 10, 9, 12, 25, 8, 11], [17, 29, 27, 9, 1, 4, 20, 5, 7, 16, 21, 6, 10, 25, 19, 14], [25, 19, 26, 14, 22, 28, 15, 7, 20, 21, 5, 17, 2, 16, 4, 1], [20, 9, 21, 2, 24, 11, 25, 5, 30, 28, 12, 17, 22, 26, 27, 23], [9, 15, 10, 16, 6, 7, 29, 24, 18, 4, 3, 26, 2, 30, 19, 23], [29, 20, 4, 17, 3, 14, 24, 11, 13, 6, 30, 23, 25, 1, 2, 26]];
+function bird(cls){return '<svg class="'+cls+'" viewBox="0 0 64 66" style="fill:none;stroke:#10262e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><g transform="translate(64 0) scale(-1 1)">'+ICONS.bird+'</g></svg>'}
+function card(i,kids){var c=CARDS[i];return '<div class="card'+(kids?' kids':'')+'">'+'<div class="head"><div><div class="t">Бинго за новогодним столом</div><div class="n">Карточка '+(i+1)+(kids?' · для малышей':'')+'</div></div><div class="who">Игрок: <span></span></div></div><div class="grid">'+
+ c.map(function(e){return '<div class="cell"><svg viewBox="0 0 64 64">'+BI[e]+'</svg>'+(kids?'':'<div>'+EV[e-1]+'</div>')+'</div>'}).join('')+'</div></div>'}
+var out='';
+out+='<div class="page"><div class="top"><div><h1>Бинго за новогодним столом</h1><p style="font-size:13pt;margin:3mm 0 0">Карточки на 4 игроков, ещё 4 для большой компании. Печатайте на A4, хватит чёрно-белой печати.</p></div>'+bird('')+'</div>'+
+'<div class="rules"><h2>Правила</h2><ol>'+
+'<li>Каждый берёт свою карточку и карандаш. Впишите имя в строку «Игрок».</li>'+
+'<li>Случилось событие из клетки — зачёркивайте её. Заметили несколько игроков — зачёркивают все.</li>'+
+'<li>Кто первым закроет ряд, столбец или диагональ, кричит «Бинго!» и получает первый мандарин.</li></ol></div>'+
+'<div class="cols"><div class="box"><h2>Спорные случаи</h2><p>Если «Бинго!» крикнули двое сразу, мандарин достаётся обоим.</p><p>Подстроенное событие не считается. Уронил вилку нарочно — все смеются, но клетку не зачёркиваешь.</p><p>Спорит вся семья? Решает самый младший игрок.</p></div>'+
+'<div class="box"><h2>Варианты игры</h2><p><b>Долгое бинго.</b> После первого «Бинго!» играйте дальше, до полностью зачёркнутой карточки. Обычно это ближе к курантам.</p><p><b>Для малышей.</b> Карточки с картинками. Взрослый подсказывает: «Смотри, бабушка чихнула. Найди нос!»</p><p><b>Больше игроков.</b> Карточки 5–8 рассчитаны на компанию до 8 человек.</p></div></div>'+
+'<div class="box"><h2>Что печатать</h2><p>Страница 2–3: карточки 1–4 с картинками и словами, для всех, кто читает. Страница 4–5: те же карточки 1–4 только с картинками, для малышей. Страница 6–7: карточки 5–8 для большой компании. Один игрок, одна карточка: две одинаковые карточки не раздавайте.</p></div>'+
+'<div class="foot"><span>Новогодние затеи · novogodnie-zatei.by</span><span>Карточки проверены: у каждого игрока примерно равные шансы</span></div></div>';
+function pair(a,b,kids){return '<div class="page">'+card(a,kids)+card(b,kids)+'</div>'}
+out+=pair(0,1)+pair(2,3)+pair(0,1,1)+pair(2,3,1)+pair(4,5)+pair(6,7);
+document.getElementById('sheets').innerHTML=out;
+</script></div></body></html>
