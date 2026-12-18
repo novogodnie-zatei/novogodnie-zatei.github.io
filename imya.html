@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Агентское имя</title>
+<meta name="description" content="Узнай своё агентское имя: первая буква имени и месяц рождения — и ты агент Деда Мороза. Бесплатно, имя никуда не отправляется."><meta property="og:title" content="Узнай своё агентское имя"><meta property="og:image" content="og.jpg">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--night:#0f4c5c;--deep:#0a3643;--folder:#f5b942;--fold2:#dd9a1f;--red:#d0213a;--red2:#97132a;--ink:#10262e;--soft:#48606a;--ice:#bfe3ee;--ice2:#e6f4f8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(#0a3643,#12596b 70%,#1b7285);color:#fff;font:17px/1.5 Golos,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.dela{font-family:Dela,Golos,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,7.6vw,50px)}h2{font-size:clamp(22px,5vw,28px);color:var(--ink)}
+p{margin:0 0 .6em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.paper :focus-visible{outline-color:var(--red)}
+[hidden]{display:none!important}
+.wrap{width:min(100% - 32px,760px);margin-inline:auto;padding:22px 0 48px;position:relative}
+.brand{font-weight:600;font-size:15px;opacity:.9;margin-bottom:18px}
+.lead{font-size:18px;max-width:30em;margin:12px 0 0}
+.bird{position:absolute;right:6px;top:-86px;width:84px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible;z-index:2}
+.bird .f{fill:var(--ice)}.bird .k{fill:var(--ink)}.bird .w{fill:#fff}.bird .r{fill:#ee5f6f}
+.folder{position:relative;background:var(--folder);border-radius:6px 18px 18px 18px;padding:16px 12px 14px;margin-top:62px;color:var(--ink);box-shadow:0 8px 0 rgba(6,34,43,.35)}
+.folder::before{content:"";position:absolute;left:0;top:-26px;width:min(66%,300px);height:34px;background:var(--folder);border-radius:14px 22px 0 0}
+.tab{position:absolute;left:18px;top:-18px;font-weight:700;font-size:16px;white-space:nowrap}
+.paper{background:#fff;border-radius:8px;padding:22px 16px 20px;position:relative;overflow:hidden}
+.steps{display:flex;gap:8px;margin-bottom:12px;font-size:14px;font-weight:600;color:var(--soft)}
+.steps span{padding:3px 10px;border-radius:99px;background:var(--ice2)}
+.steps span.on{background:var(--ink);color:#fff}
+.grid{display:grid;gap:8px;margin-top:16px}
+.letters{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+.months{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.key{min-height:52px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-family:Dela,Golos,sans-serif;font-size:24px;box-shadow:0 3px 0 var(--ink);transition:transform .06s}
+.months .key{font:600 17px Golos,sans-serif}
+.key:hover{background:var(--ice2)}.key:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.key.pick{background:var(--folder)}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+.link{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:600;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 22px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:17px;box-shadow:0 5px 0 var(--red2);text-align:center}
+.btn:hover{background:#bd1b33}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red2)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.alt:hover{background:var(--ice2)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.res{text-align:center;padding:44px 4px 4px}
+.res .k1{font-weight:700;color:var(--red);letter-spacing:.02em}
+.res .name{font-family:Dela,Golos,sans-serif;font-size:clamp(34px,9vw,58px);line-height:1.04;margin:8px 0 14px}
+.res p{max-width:26em;margin-inline:auto}
+.stamp{position:absolute;right:12px;top:14px;border:3px solid var(--red);color:var(--red);border-radius:8px;padding:2px 10px;font:400 18px Dela,Golos,sans-serif;transform:rotate(9deg);opacity:.9}
+.pop .stamp{animation:stamp .35s ease-out both}
+@keyframes stamp{from{transform:rotate(9deg) scale(2.2);opacity:0}to{transform:rotate(9deg) scale(1);opacity:.9}}
+.toast{min-height:24px;font-size:15px;font-weight:600;color:var(--ok,#1c6b4a);margin-top:10px}
+.team{margin-top:26px;background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px}
+.team h3{margin:0 0 6px;font:400 19px Dela,Golos,sans-serif}
+.team ol{margin:0;padding-left:1.3em}.team li{padding:2px 0}
+.pic{margin-top:18px;text-align:center}.pic img{width:min(100%,360px);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pic p{font-size:15px;color:var(--soft);margin-top:8px}
+.priv{font-size:14px;opacity:.85;margin-top:22px}
+footer{font-size:14px;opacity:.8;margin-top:28px}
+footer a{color:#fff}
+@media(min-width:700px){.paper{padding:30px 28px 26px}.folder{padding:22px}.bird{width:104px;top:-106px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap">
+  <div class="brand"><a href="index.html" style="color:#fff">Новогодние затеи</a> · Отдел Деда Мороза</div>
+  <h1>Узнай своё агентское имя</h1>
+  <p class="lead">Две кнопки — и ты агент Деда Мороза. Имя никуда не отправляется и нигде не сохраняется.</p>
+  <div class="folder"><svg class="bird" viewBox="0 0 64 66" aria-hidden="true"><g transform="translate(64 0) scale(-1 1)"><path class="w" d="M44 40l18 10-5 5-16-5z"/><circle class="r" cx="31" cy="38" r="19"/><path class="w" d="M36 26q16 2 22 18-18 4-22-18z"/><path class="k" d="M12 32Q10 14 26 13q16 0 18 14-18-4-32 5z"/><path class="k" d="M12 26l-9 5 9 4z"/><circle class="w" cx="21" cy="23" r="3"/><path class="w" d="M14 15q11-8 27 0M18 12Q20 3 28 3t10 9q-10-4-20 0z"/><path d="M27 57v5M35 57v5M22 62h18"/></g></svg><div class="tab" id="tab">Дело агента</div>
+    <div class="paper" id="paper">
+      <section id="s1">
+        <div class="steps"><span class="on">Шаг 1 из 2</span></div>
+        <h2>С какой буквы начинается твоё имя?</h2>
+        <div class="grid letters" id="letters"></div>
+        <p class="note">Можно нажать букву и на клавиатуре. Нет нужной буквы? Возьми вторую букву имени или первую букву прозвища.</p>
+      </section>
+      <section id="s2" hidden>
+        <div class="steps"><span>Буква <b id="chosen"></b></span><span class="on">Шаг 2 из 2</span></div>
+        <h2>В каком месяце у тебя день рождения?</h2>
+        <div class="grid months" id="months"></div>
+        <button class="link" id="back" type="button">← Другая буква</button>
+      </section>
+      <section id="s3" hidden>
+        <div class="stamp">ПРИНЯТ</div>
+        <div class="res">
+          <div class="k1">Твоё агентское имя</div>
+          <div class="name" id="name" aria-live="polite"></div>
+          <p>Семёныч уже внёс его в «Дело агента». Никому не выдавай, кроме семьи!</p>
+        </div>
+        <div class="acts">
+          <button class="btn" id="share" type="button">Поделиться именем</button>
+          <button class="btn alt" id="img" type="button">Картинка с именем</button>
+          <button class="btn alt" id="more" type="button">Ещё агент в семье</button>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+        <div class="pic" id="pic" hidden><img id="picimg" alt=""><p>Нажми и подержи картинку, чтобы сохранить. Или <button class="link" id="dl" type="button">скачай файл</button>.</p></div>
+      </section>
+    </div>
+  </div>
+  <div class="team" id="team" hidden><h3>Команда агентов</h3><ol id="list"></ol><button class="link" id="shareTeam" type="button" style="color:#fff">Поделиться всей командой</button></div>
+  <p class="priv">Мы не спрашиваем имя: только первую букву и месяц. Ничего не сохраняем и не отправляем. В сообщении «Поделиться» уходит только агентское имя.</p>
+  <footer>Агенту нужно настоящее задание? У Семёныча есть <a href="kvest.html">квест по дому</a>. <a href="zatei.html">Все затеи</a></footer>
+</div>
+<script>
+{
+const A={'А':'Арктический','Б':'Бесшумный','В':'Вьюжный','Г':'Главный','Д':'Дозорный','Е':'Ежевичный','Ё':'Ёлочный','Ж':'Жемчужный','З':'Звёздный','И':'Искристый','І':'Искристый','К':'Космический','Л':'Ледяной','М':'Морозный','Н':'Ночной','О':'Отважный','П':'Пушистый','Р':'Румяный','С':'Серебряный','Т':'Тайный','У':'Уютный','Ф':'Фантастический','Х':'Хрустальный','Ц':'Цветной','Ч':'Честный','Ш':'Шустрый','Щ':'Щедрый','Э':'Электрический','Ю':'Юркий','Я':'Янтарный'};
+const M=[['Январь','Снегирь'],['Февраль','Ключ'],['Март','Компас'],['Апрель','Фонарь'],['Май','Шифр'],['Июнь','Маяк'],['Июль','Вихрь'],['Август','Филин'],['Сентябрь','Барс'],['Октябрь','Енот'],['Ноябрь','Медведь'],['Декабрь','Пингвин']];
+const SITE='novogodnie-zatei.by';
+const $=i=>document.getElementById(i);
+let st={letter:null,team:[]};
+$('letters').innerHTML=Object.keys(A).map(l=>`<button class="key" type="button" data-l="${l}" aria-label="Буква ${l}">${l}</button>`).join('');
+$('months').innerHTML=M.map((m,i)=>`<button class="key" type="button" data-m="${i}">${m[0]}</button>`).join('');
+function show(n){['s1','s2','s3'].forEach((s,i)=>$(s).hidden=i!==n);$('paper').classList.toggle('pop',n===2);
+  const f=$('s'+(n+1)).querySelector('h2,.name');}
+function pickLetter(l){st.letter=l;$('chosen').textContent=l;show(1);$('months').querySelector('button').focus({preventScroll:true});}
+function full(n){return 'Агент '+n}
+function pickMonth(i){const n=A[st.letter]+' '+M[i][1];st.cur=n;
+  if(!st.team.includes(n))st.team.push(n);
+  $('name').textContent=full(n);fit();$('pic').hidden=true;$('toast').textContent='';
+  const twin=st.team.length>1&&st.team.indexOf(n)<st.team.length-1;
+  if(twin)$('toast').textContent='Такой агент в команде уже есть: значит, вы агенты-близнецы!';
+  renderTeam();show(2);save();}
+function fit(){const el=$('name'),w=el.clientWidth||300,lw=Math.max(...el.textContent.split(' ').map(x=>x.length));el.style.fontSize=Math.min(58,Math.floor(w/(lw*.74)))+'px'}
+addEventListener('resize',()=>{if(!$('s3').hidden)fit()});
+function renderTeam(){$('team').hidden=st.team.length<2;$('list').innerHTML=st.team.map(n=>`<li>${full(n)}</li>`).join('');}
+$('letters').onclick=e=>{const b=e.target.closest('[data-l]');if(b)pickLetter(b.dataset.l)};
+$('months').onclick=e=>{const b=e.target.closest('[data-m]');if(b)pickMonth(+b.dataset.m)};
+$('back').onclick=()=>{show(0)};
+$('more').onclick=()=>{st.letter=null;show(0);$('letters').querySelector('button').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'})};
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toUpperCase();
+  if(!$('s1').hidden&&A[k]){pickLetter(k);e.preventDefault()}
+  if(!$('s2').hidden&&e.key==='Escape')show(0)});
+async function share(text){
+  try{if(navigator.share){await navigator.share({text});return}}catch(err){if(err.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);$('toast').textContent='Текст скопирован. Вставь его в мессенджер.'}
+  catch(e){$('toast').textContent=text}}
+$('share').onclick=()=>share(`Я — ${full(st.cur)}. А ты кто? Узнай своё имя: ${SITE}`);
+$('shareTeam').onclick=()=>share(`Наша команда агентов Деда Мороза: ${st.team.map(full).join(', ')}. А вы кто? Узнайте свои имена: ${SITE}`);
+const birdSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 66" width="640" height="660"><style>*{fill:none;stroke:#10262e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.f{fill:#bfe3ee}.k{fill:#10262e}.w{fill:#fff}.r{fill:#ee5f6f}</style>'+document.querySelector('.bird').innerHTML+'</svg>';
+function wrapText(c,t,max){const w=t.split(' '),L=[];let s='';for(const x of w){const tt=s?s+' '+x:x;if(c.measureText(tt).width>max&&s){L.push(s);s=x}else s=tt}L.push(s);return L}
+async function makePic(){await document.fonts.ready;const c=document.createElement('canvas');c.width=c.height=1080;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,1080);gr.addColorStop(0,'#0a3643');gr.addColorStop(.7,'#12596b');gr.addColorStop(1,'#1b7285');g.fillStyle=gr;g.fillRect(0,0,1080,1080);
+  let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;g.fillStyle='rgba(255,255,255,.45)';for(let i=0;i<70;i++){g.beginPath();g.arc(rnd()*1080,rnd()*1080,1.5+rnd()*4,0,7);g.fill()}
+  g.fillStyle='#f5b942';g.beginPath();g.roundRect(90,250,900,700,[10,30,30,30]);g.fill();g.beginPath();g.roundRect(90,200,480,70,[24,38,0,0]);g.fill();
+  g.fillStyle='#10262e';g.font='700 34px Golos';g.fillText('Дело агента',124,248);
+  g.save();g.translate(540,600);g.rotate(-.022);g.fillStyle='#fff';g.beginPath();g.roundRect(-415,-320,830,640,14);g.fill();g.restore();
+  g.textAlign='center';g.fillStyle='#d0213a';g.font='700 36px Golos';g.fillText('АГЕНТ ДЕДА МОРОЗА',540,400);
+  g.fillStyle='#10262e';let fs=88,L;do{g.font=fs+'px Dela';L=wrapText(g,full(st.cur),740);fs-=4}while(L.some(x=>g.measureText(x).width>740));const lh=fs*1.12;L.forEach((s,i)=>g.fillText(s,540,600-(L.length-1)*lh/2+i*lh+fs*.35));
+  g.font='32px Golos';g.fillStyle='#48606a';g.fillText('Проверено Семёнычем · '+SITE,540,870);
+  g.save();g.translate(820,755);g.rotate(-.12);g.strokeStyle='#d0213a';g.lineWidth=6;g.beginPath();g.roundRect(-110,-36,220,72,10);g.stroke();g.fillStyle='#d0213a';g.font='40px Dela';g.textBaseline='middle';g.fillText('ПРИНЯТ',0,3);g.restore();
+  g.textAlign='left';g.fillStyle='#fff';g.font='34px Dela';g.fillText('Новогодние затеи',90,120);
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(birdSvg);await img.decode();g.drawImage(img,800,40,190,196);
+  return c}
+$('img').onclick=async()=>{const c=await makePic();const url=c.toDataURL('image/png');$('picimg').src=url;$('picimg').alt=full(st.cur);$('pic').hidden=false;$('picimg').scrollIntoView({behavior:'smooth',block:'center'})};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=$('picimg').src;a.download='agentskoe-imya.png';document.body.appendChild(a);a.click();a.remove();};
+function save(){window.claude?.hot?.snapshot?.(()=>({letter:st.letter,cur:st.cur,team:st.team,screen:['s1','s2','s3'].findIndex(s=>!$(s).hidden)}))}
+function start(d){if(d&&d.team){st.team=d.team;st.cur=d.cur;st.letter=d.letter;renderTeam();if(d.screen===2&&d.cur){$('name').textContent=full(d.cur);show(2);fit()}else if(d.screen===1&&d.letter){pickLetter(d.letter)}}save()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body></html>
