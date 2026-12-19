@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каникулы агента · Новогодние затеи</title>
+<meta name="description" content="10 заданий на зимние каникулы от Семёныча, по одному в день и без экрана. За каждое — буква пароля, пароль открывает удостоверение агента с именем ребёнка. PDF для печати, 3–12 лет.">
+<meta property="og:title" content="Каникулы агента · Новогодние затеи">
+<meta property="og:description" content="10 вечеров, 10 испытаний: штаб, шифровка, карта с тайником. Пароль из букв открывает удостоверение агента.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://novogodnie-zatei.by/kanikuly.html">
+<meta property="og:image" content="https://novogodnie-zatei.by/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a3643">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/kanikuly.css?v=1">
+</head>
+<body class="page kn-page">
+<header class="top"><div class="wrapw"><a class="logo" href="index.html">Новогодние <span>затеи</span></a><nav class="nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="zatei.html" aria-current="page">Затеи</a><a href="help.html">Помощь</a></nav></div></header>
+<main>
+<section class="intro"><div class="wrapw">
+  <h1>Каникулы агента</h1>
+  <p class="lead">Семёныч набирает новых агентов Деда Мороза. 10 вечеров, 10 испытаний: построить штаб, расшифровать записку, пройти по дому бесшумно, найти тайник по карте. За каждое — буква пароля. Пароль открывает удостоверение агента с именем.</p>
+  <ul class="pros"><li><b>Без экрана</b> и без покупок: нужны бумага, карандаш и то, что есть дома</li><li><b>3–12 лет:</b> на каждом листе задание для 7–12 и вариант для малышей со взрослым</li><li><b>Дат нет:</b> пропустили день — продолжайте, когда удобно</li></ul>
+</div></section>
+
+<section class="sec"><div class="wrapw" id="kn-app">
+  <h2>Соберите файл</h2>
+  <p class="sub">Впишите имя: оно будет в «Деле агента» и в удостоверении. До четырёх детей, у каждого своё удостоверение, задания общие. Имена никуда не отправляются.</p>
+  <div class="pc-grid">
+    <div>
+      <div id="kn-kids"></div>
+      <button class="pc-link" id="kn-add" type="button">+ Ещё агент</button>
+      <p class="kn-warn" id="kn-warn" role="status"></p>
+      <div class="kn-pay" id="kn-buy">
+        <div class="kn-sum" id="kn-price"></div>
+        <p>Один ребёнок — <span id="kn-p1"></span>, двое и больше — <span id="kn-p2"></span>. Меньше рубля за вечер без экрана.</p>
+        <p id="kn-secret"></p>
+        <div class="demo"><b>Демо. Оплата не подключена.</b><br>Деньги не списываются, данные карты не нужны. Кнопка ниже просто открывает все листы.</div>
+        <button class="btn" id="kn-pay" type="button">Оплатить</button>
+      </div>
+      <div class="kn-pay" id="kn-get" hidden>
+        <p class="kn-ok">Все листы открыты.</p>
+        <p>В файле: правила для взрослых, карточки с буквами, 10 дней и «Дело агента» для каждого ребёнка. Если поменяли имя, просто скачайте файл заново.</p>
+        <button class="btn" id="kn-pdf" type="button">Скачать PDF</button>
+        <p id="kn-note" role="status"></p>
+        <button class="pc-link" id="kn-again" type="button">Сбросить демо-оплату</button>
+      </div>
+    </div>
+    <div class="pc-sheets" id="kn-sheets" aria-label="Листы файла"></div>
+  </div>
+</div></section>
+
+<section class="sec" style="background:#f4fafc"><div class="wrapw">
+  <h2>Как играть</h2>
+  <ul class="kn-pros">
+    <li>Взрослый вырезает карточки с буквами и прячет их. Они на втором листе, ребёнку его не показывайте.</li>
+    <li>Каждый вечер — лист одного дня. После испытания взрослый отдаёт букву, ребёнок вписывает её в клетку с номером дня.</li>
+    <li>Буквы приходят вразнобой, поэтому слово угадывается только ближе к концу.</li>
+    <li>Удостоверение на последнем листе отрезают, складывают картинкой внутрь и заклеивают. Открывают, когда ребёнок назовёт пароль.</li>
+    <li>Нет принтера? Задания можно читать с телефона, а напечатать только последний лист.</li>
+  </ul>
+  <p style="margin-top:18px">Тайное имя для удостоверения берётся из <a href="imya.html">агентского имени</a>: первая буква имени и месяц рождения. <a href="zatei.html">Все затеи</a></p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrapw"><span>Новогодние затеи</span><a href="zatei.html">Все затеи</a><a href="help.html">Помощь</a><a data-mail href="#">почта</a><a data-tg href="#">Telegram</a></div></footer>
+
+<dialog class="pc-big" id="kn-big" aria-label="Лист крупно">
+  <div class="pc-big-bar"><button type="button" class="pc-prev" aria-label="Предыдущий лист">‹</button><span class="pc-big-n"></span><button type="button" class="pc-next" aria-label="Следующий лист">›</button><button type="button" class="pc-x" aria-label="Закрыть">×</button></div>
+  <div class="pc-big-body"></div>
+</dialog>
+<script src="config.js?v=35"></script>
+<script src="js/icons.js"></script>
+<script src="js/figart.js"></script>
+<script src="js/art.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/site.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/kanikuly.js?v=1"></script>
+</body>
+</html>
