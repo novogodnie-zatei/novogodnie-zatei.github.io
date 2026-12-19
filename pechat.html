@@ -31,7 +31,7 @@
 .pc-sec{scroll-margin-top:12px}
 .pc-alt{background:#f4fafc}
 .pc-grid{display:grid;gap:22px;align-items:start}
-@media(min-width:900px){.pc-grid{grid-template-columns:minmax(300px,380px) 1fr}}
+@media(min-width:900px){.pc-grid{grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:40px}}
 .pc-form{display:flex;flex-direction:column;gap:12px}
 #d-kids{display:flex;flex-direction:column;gap:12px}
 .pc-kid{border:0;margin:0;padding:14px;border-radius:16px;background:var(--ice2);display:grid;gap:10px;grid-template-columns:1fr 104px}
@@ -56,7 +56,12 @@
 .pc-more{margin:0;font-size:15px}
 .pc-bridge{margin-top:6px;padding:16px;border-radius:16px;background:#fdeecb;box-shadow:inset 0 0 0 2px var(--ink)}
 .pc-bridge p{margin:4px 0 12px;font-size:16px}
-.pc-sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;min-height:220px}
+.pc-sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;min-height:220px;align-content:start}
+.pc-sheets:has(>.pc-th:only-child){grid-template-columns:minmax(0,500px);justify-content:center}
+.pc-intro .wrapw{display:grid;gap:26px;align-items:center}
+@media(min-width:900px){.pc-intro .wrapw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}}
+.pc-hero{background:#e9f6fa;border-radius:22px;padding:14px 10px 0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.pc-hero svg{display:block;width:100%;height:auto}
 .pc-th{position:relative;display:block;padding:0;border:0;border-radius:6px;background:#fff;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 1px #c9d6da,0 6px 16px rgba(10,54,67,.16)}
 .pc-th:hover{box-shadow:0 0 0 2px var(--ink),0 8px 20px rgba(10,54,67,.22)}
 .pc-host{transform-origin:0 0;pointer-events:none}
@@ -74,10 +79,13 @@
 <body class="page">
 <header class="top"><div class="wrapw"><a class="logo" href="index.html">Новогодние <span>затеи</span></a><nav class="nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="zatei.html" aria-current="page">Затеи</a><a href="help.html">Помощь</a></nav></div></header>
 <main>
-<section class="intro"><div class="wrapw">
+<section class="intro pc-intro"><div class="wrapw">
+  <div>
   <h1>Бесплатно распечатать</h1>
   <p class="lead">Листы A4 с нашими героями. Впишите имя, посмотрите и скачайте PDF или сразу отправьте на принтер. Ничего не нужно регистрировать, имена никуда не уходят.</p>
   <nav class="pc-jump" aria-label="Листы"><a href="#diplom">Диплом</a><a href="#nabor">Набор агента</a><a href="#raskraski">Раскраски</a><a href="#pismo">Письмо Деду Морозу</a></nav>
+  </div>
+  <div class="pc-hero" id="pc-hero" aria-hidden="true"></div>
 </div></section>
 
 <section class="sec pc-sec" id="diplom"><div class="wrapw">
@@ -152,6 +160,7 @@
 </dialog>
 <script src="config.js"></script>
 <script src="js/figart.js"></script>
+<script>(function(){var h=document.getElementById('pc-hero');if(h&&window.figSvg)h.innerHTML=figSvg('party');})();</script>
 <script src="js/site.js?v=33"></script>
 <script src="js/mascot.js?v=33"></script>
 <script src="js/pz.js?v=1"></script>
