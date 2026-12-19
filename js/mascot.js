@@ -25,13 +25,13 @@
   w.querySelector('.sem-q').onclick = function (e) { var i = e.target.dataset && e.target.dataset.q; if (i == null) return; ans.innerHTML = '<p class="sem-you">' + QA[i][0] + '</p><p class="sem-say">' + QA[i][1] + '</p>'; ans.scrollIntoView({block: 'nearest'}); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { toggle(false); btn.focus(); } });
 })();
-/* Шапка: вместо надписи лапка снегиря, меню прячется в бургер на телефоне. */
+/* Шапка: вместо надписи две лапки снегиря, меню прячется в бургер на телефоне. */
 (function () {
   var top = document.querySelector('.top'); if (!top || top.dataset.menu) return; top.dataset.menu = 1;
   var logo = top.querySelector('.logo'), nav = top.querySelector('.nav');
   if (logo) {
     logo.setAttribute('aria-label', 'Новогодние затеи, на главную');
-    logo.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 23V36"/><path d="M20 23L9 8"/><path d="M20 23L20 5"/><path d="M20 23L31 8"/></g></svg>';
+    logo.innerHTML = '<svg viewBox="0 0 64 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(2 8) scale(.85) rotate(-10 20 20)"><path d="M20 23V36"/><path d="M20 23L9 8"/><path d="M20 23L20 5"/><path d="M20 23L31 8"/></g><g transform="translate(30 0) scale(.85) rotate(10 20 20)"><path d="M20 23V36"/><path d="M20 23L9 8"/><path d="M20 23L20 5"/><path d="M20 23L31 8"/></g></g></svg>';
   }
   if (!nav) return;
   nav.id = nav.id || 'mainNav';
