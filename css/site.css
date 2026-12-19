@@ -1,9 +1,9 @@
 /* Общие страницы: главная, затеи, помощь. Цвета и шрифты те же, что в квесте. */
 .top{background:var(--deep);color:#fff;position:sticky;top:0;z-index:20}
 .top .wrapw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
-.logo{font:400 19px/1 Dela,sans-serif;color:var(--folder);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px}
+.logo{font:400 19px/1 Dela,sans-serif;color:var(--folder);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;width:60px;height:44px;border-radius:12px}
 .logo span{color:var(--folder)}
-.logo svg{width:32px;height:32px;transform:rotate(-12deg)}
+.logo svg{width:52px;height:36px}
 .logo:hover{background:rgba(255,255,255,.1)}
 .nav{display:flex;gap:4px}
 .nav a{color:#e3f2f6;text-decoration:none;font-weight:600;font-size:16px;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
@@ -126,6 +126,17 @@ a.tile:hover h3{text-decoration:underline;text-underline-offset:4px}
 .hi{position:absolute;right:96px;top:-64px;background:#fff;color:var(--ink);font:400 26px/1 Hand,cursive;padding:8px 14px;border-radius:16px 16px 4px 16px;box-shadow:inset 0 0 0 2px var(--ink);opacity:0;animation:hi 3.2s ease 1.3s both;z-index:3}
 @keyframes hi{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hero .bird.pop,.hero .bird.pop .d,.hi{animation:none}.hi{display:none}}
+
+/* главная, широкий экран: текст слева крупнее, пример справа меньше */
+@media (min-width:860px){
+  .page .hero .hgrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px}
+  .page .hero h1{font-size:clamp(52px,5.6vw,80px);line-height:1.02}
+  .page .hero p.lead{font-size:23px;max-width:30em;margin:20px 0 26px;text-wrap:pretty}
+  .page .hero .pros{font-size:20px;gap:12px;margin-bottom:32px}
+  .page .hero .pros li{padding-left:32px}
+  .page .hero .cta .btn{font-size:19px;padding:16px 26px}
+  .page .hero .folder{zoom:.8;justify-self:end;width:100%;max-width:560px}
+}
 
 /* компактно на телефоне */
 @media (max-width:859px){
