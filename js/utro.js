@@ -30,7 +30,7 @@ var Utro = (function () {
       '<div class="ptask">Найди 5 снежинок и раскрась их синим</div></div>';
   }
   return {
-    open: function () { return Date.now() < UNTIL; },
+    open: function () { return !!CONFIG.paid && Date.now() < UNTIL; },   // платное включается в config.js: paid: true
     /* q.kids: имена всех детей. Записка с бирками одна на семью, раскраска своя каждому */
     sheets: function (q) { var names = q.kids.map(function (k) { return k.name; }); return [note(names)].concat(names.map(paint)); }
   };
