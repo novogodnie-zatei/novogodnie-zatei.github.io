@@ -160,3 +160,8 @@ a.tile:hover h3{text-decoration:underline;text-underline-offset:4px}
 @keyframes hop{0%,100%{transform:translateY(0) scale(1.06,.94)}15%{transform:translateY(0) scale(1)}50%{transform:translateY(-70px) scale(.97,1.04)}85%{transform:translateY(0) scale(1)}}
 @keyframes shad{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.5}}
 @keyframes fadein{to{opacity:1}}
+/* оплата через Telegram (js/pay.js) */
+.tgpay{display:grid;gap:8px;margin:12px 0;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);font-size:15px;line-height:1.4}
+.tgpay ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.tgpay .tgorder{margin:0;padding:8px 10px;border-radius:10px;background:#f3efe6;font-size:14px;user-select:all}
+.tgpay .tgnote{margin:0;font-size:14px}.tgpay .tgnote:empty{display:none}

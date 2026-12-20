@@ -100,3 +100,5 @@
 .kn-warn{margin:0;color:#97132a;font-weight:600}.kn-warn:empty{display:none}
 .kn-pros{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .kn-pay p:empty{display:none}
+.kn-cbox{display:flex;gap:8px;margin-top:6px}.kn-cbox input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.06em}
+.kn-err{margin:4px 0 0;color:var(--red,#d0213a);font-size:14px}.kn-err:empty{display:none}
