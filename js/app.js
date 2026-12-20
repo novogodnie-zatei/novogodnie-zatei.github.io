@@ -14,6 +14,18 @@
   function price() { return rub(base()); }
   function total() { return rub(base() + (F.utro && Utro.open() ? PR.utro : 0)); }
   function utroOffer() { var on = !!F.utro; return '<button type="button" class="utrobox" data-act="utrotoggle" aria-pressed="' + on + '"><span class="chk">' + (on ? '✓' : '') + '</span><span><span class="t">Добавить «Новогоднее утро»: записка «Подарки доставлены», бирки на подарки и раскраска с именем ' + esc(clean(F.kids[0].name)) + (F.n > 1 ? ' и остальных' : '') + '. Нужен принтер.</span><span class="p" style="display:block">+' + rub(PR.utro) + '</span></span></button>'; }
+  function codeField(label, act) { return '<fieldset><label class="lab" for="code">' + label + '</label><div class="codebox"><input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ABCDE-FGHJK" value="' + esc(S.code) + '"><button class="btn alt" data-act="' + act + '">Применить</button></div>' + (S.codeErr ? '<p class="err" role="alert">' + esc(S.codeErr) + '</p>' : '') + '</fieldset>'; }
+  /* код из Telegram, проверка в браузере (js/pay.js): что он открывает и подходит ли сюда */
+  var CODEBAD = 'Код не подошёл. Проверьте буквы и цифры: в кодах нет букв O, I, L и цифр 0, 1.';
+  async function localCode(where) {
+    var p = await Pay.product(S.code);
+    if (!p) throw new Error(CODEBAD);
+    if (p === 'a1' || p === 'a2') throw new Error('Это код на «Каникулы агента». Введите его на странице каникул.');
+    if (where === 'utro') { if (p === 'u' || /u$/.test(p)) return p; throw new Error('Это код на квест, а не на «Новогоднее утро». Его вводят на странице оплаты квеста.'); }
+    if (p === 'u') throw new Error('Это код на «Новогоднее утро». Он вводится после того, как квест открыт.');
+    if (F.n > 1 && (p === 'k1' || p === 'k1u')) throw new Error('Этот код на квест для одного ребёнка, а в анкете ' + F.n + '. Напишите нам в Telegram, поменяем код.');
+    return p;
+  }
   function clean(s, n) { return s.replace(/[⟦⟧]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 16); }
   function toast(t) { document.querySelectorAll('.toast').forEach(function (x) { x.remove(); }); var e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = t; document.body.append(e); setTimeout(function () { e.remove(); }, 3600); }
   function go(s) { S.screen = s; S.arm = ''; S.tried = false; draft(); render(); scrollTo(0, 0); var h = $('h1,h2', app); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); h.style.outline = 'none'; } }
@@ -112,11 +124,11 @@
         '<div class="locked"><b>Ещё ' + m + (m < 5 ? ' карточки' : ' карточек') + ', ' + (q.team ? 'диплом каждому' : 'диплом') + ' и шпаргалка с ответами</b></div></div><div class="go"><button class="btn wide" data-go="pay">Открыть весь квест за ' + price() + '</button></div>');
     },
     pay: function () {
-      var demo = !Api.remote || CONFIG.demo;
+      var demo = CONFIG.demo, tgon = !demo && !Api.remote && Pay.on();
       return shell(['preview', 'Назад к началу квеста'], 'Касса', '<h2>Весь квест ' + ['для одного ребёнка', 'для двоих', 'для троих', 'для четверых'][F.n - 1] + '</h2><div class="sum">' + total() + '</div><p>Один платёж, без подписки. Из России: ' + rur((F.n > 1 ? PR.teamRub : PR.oneRub) + (F.utro && Utro.open() ? PR.utroRub : 0)) + '.</p>' +
         '<ul class="plain"><li>' + icon('books') + 'Письмо и ' + F.len + ' карточек</li><li>' + icon('check') + 'Шпаргалка: куда положить, ответы, подсказки, что делать, если игра застряла</li><li>' + icon('plus') + 'Любое задание можно заменить или убрать</li><li>' + icon('star') + (F.n > 1 ? 'Именной диплом каждому' : 'Именной диплом') + '</li><li>' + icon('door') + (F.printer ? 'PDF для печати на A4 и игра с телефона' : 'Игра с телефона и текст, чтобы переписать от руки') + '</li></ul>' +
-        (Utro.open() ? utroOffer() : '') + (demo ? '<div class="demo"><b>Демо. Оплата не подключена.</b><br>Деньги не списываются, данные карты не нужны. Кнопка ниже просто открывает результат.</div><button class="btn wide" data-act="paid">Оплатить ' + total() + ' (демо)</button>' : '<div class="demo"><b>Оплата картой ещё не подключена.</b><br>Сейчас квест можно открыть по коду.</div>') +
-        '<fieldset><label class="lab" for="code">Есть код от компании?</label><div class="codebox"><input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ABCDE-FGHJK" value="' + esc(S.code) + '"><button class="btn alt" data-act="redeem">Применить</button></div>' + (S.codeErr ? '<p class="err" role="alert">' + esc(S.codeErr) + '</p>' : '') + '</fieldset>');
+        (Utro.open() ? utroOffer() : '') + (demo ? '<div class="demo"><b>Демо. Оплата не подключена.</b><br>Деньги не списываются, данные карты не нужны. Кнопка ниже просто открывает результат.</div><button class="btn wide" data-act="paid">Оплатить ' + total() + ' (демо)</button>' : (tgon ? Pay.box('Здравствуйте! Хочу оплатить квест Деда Мороза для ' + ['одного ребёнка', 'двоих детей', 'троих детей', 'четверых детей'][F.n - 1] + (F.utro && Utro.open() ? ' и «Новогоднее утро»' : '') + ': ' + total() + ' (из России ' + rur((F.n > 1 ? PR.teamRub : PR.oneRub) + (F.utro && Utro.open() ? PR.utroRub : 0)) + '). Пришлите, пожалуйста, способ оплаты и код.') : '<div class="demo"><b>Оплата картой ещё не подключена.</b><br>Сейчас квест можно открыть по коду.</div>')) +
+        codeField(tgon ? 'Уже оплатили? Введите код' : 'Есть код от компании?', 'redeem'));
     },
     result: function () {
       var q = S.quest, tabs = [['cheat', 'Шпаргалка'], ['cards', 'Карточки'], q.printer ? ['print', 'Печать'] : ['copy', 'Переписать']], t = S.tab, b = '', live = !S.example;
@@ -134,9 +146,9 @@
           '<button class="link" data-act="forget">' + (S.arm === 'forget' ? 'Точно удалить? Нажмите ещё раз' : 'Удалить анкету и квест') + '</button></div>'));
     },
     utropay: function () {
-      var demo = !Api.remote || CONFIG.demo;
+      var demo = CONFIG.demo, tgon = !demo && !Api.remote && Pay.on();
       return shell(['result', 'Назад к квесту'], 'Касса', '<h2>«Новогоднее утро»</h2><div class="sum">' + rub(PR.utro) + '</div><p>Из России: ' + rur(PR.utroRub) + '.</p><ul class="plain"><li>' + icon('mail') + 'Записка от Деда Мороза «Подарки доставлены»: положить у ёлки утром 1 января</li><li>' + icon('gift') + 'Бирки на подарки с ' + (F.n > 1 ? 'именами' : 'именем') + '</li><li>' + icon('star') + 'Раскраска с ' + (F.n > 1 ? 'именем каждого' : 'именем') + '</li></ul><p class="small">Один PDF для печати на A4, чёрно-белой печати достаточно.</p>' +
-        (demo ? '<div class="demo"><b>Демо. Оплата не подключена.</b><br>Деньги не списываются. Кнопка ниже просто открывает файл.</div><button class="btn wide" data-act="utropaid">Оплатить ' + rub(PR.utro) + ' (демо)</button>' : '<div class="demo"><b>Оплата картой ещё не подключена.</b></div>'));
+        (demo ? '<div class="demo"><b>Демо. Оплата не подключена.</b><br>Деньги не списываются. Кнопка ниже просто открывает файл.</div><button class="btn wide" data-act="utropaid">Оплатить ' + rub(PR.utro) + ' (демо)</button>' : tgon ? Pay.box('Здравствуйте! Хочу оплатить «Новогоднее утро» к квесту: ' + rub(PR.utro) + ' (из России ' + rur(PR.utroRub) + '). Пришлите, пожалуйста, способ оплаты и код.') + codeField('Уже оплатили? Введите код', 'utroredeem') : '<div class="demo"><b>Оплата картой ещё не подключена.</b></div>'));
     },
     feedback: function () {
       var f = S.fb, rates = [['good', 'Понравилось'], ['ok', 'Нормально'], ['bad', 'Не очень']], tg = CONFIG.feedback, remote = !!CONFIG.api;
@@ -324,7 +336,13 @@
     utro: function (b) { saveFile(b, 'novogodnee-utro.pdf', function (btn) { return Pdf.make(Utro.sheets(S.quest), function (i, n) { btn.textContent = 'Готовим лист ' + i + ' из ' + n; }); }); },
     redeem: function (b) {
       var key = box('key'); if (!key) { key = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (x) { return x.toString(16).padStart(2, '0'); }).join(''); box('key', key); }
-      work(b, 'Проверяем…', async function () { S.codeErr = ''; try { await unlock(await Api.redeem(S.code, key)); S.code = ''; } catch (e) { S.codeErr = e.message; render(); } });
+      work(b, 'Проверяем…', async function () { S.codeErr = ''; try {
+        if (Api.remote) await unlock(await Api.redeem(S.code, key));
+        else { var p = await localCode('quest'); if (/u$/.test(p)) { F.utro = true; F.utroPaid = true; } await unlock('code'); Api.track('code_' + p); }
+        S.code = ''; } catch (e) { S.codeErr = e.message; render(); } });
+    },
+    utroredeem: function (b) {
+      work(b, 'Проверяем…', async function () { S.codeErr = ''; try { await localCode('utro'); S.code = ''; F.utroPaid = true; F.utro = true; save(); Api.track('utro_paid'); S.tab = 'cheat'; go('result'); toast('Готово. Файл «Новогоднее утро» в начале шпаргалки.'); } catch (e) { S.codeErr = e.message; render(); } });
     },
     move: function () { if (S.arm !== 'move') { S.arm = 'move'; return render(); } go('places'); },
     forget: function () { if (S.arm !== 'forget') { S.arm = 'forget'; return render(); } box('quest', null); box('tab', null); F = blank(); S.raw = S.quest = null; S.token = ''; S.words = {}; S.done = false; go('home'); toast('Анкета и квест удалены'); },

@@ -176,6 +176,7 @@ var Kan = (function () {
   var rub = function () { return st.kids.length > 1 ? P.kanTeamRub : P.kanRub; };
   var ready = function () { return st.kids.filter(function (k) { return k.name.trim(); }); };
   var FREE = {0: 1, 2: 1};    // без оплаты видно правила и первый день
+  var TG = !CONFIG.demo && window.Pay && Pay.on();   // оплата через Telegram и код; иначе демо-кнопка
 
   var box = $('#kn-kids');
   function form() {
@@ -186,13 +187,14 @@ var Kan = (function () {
         Kan.MONTHS.map(function (m, j) { return '<option value="' + j + '"' + (+k.month === j ? ' selected' : '') + '>' + m[0] + '</option>'; }).join('') + '</select></label>' +
         (st.kids.length > 1 ? '<button type="button" class="pc-link" data-del="' + i + '">Убрать</button>' : '') + '</fieldset>';
     }).join('');
-    $('#kn-add').hidden = st.kids.length >= MAX;
+    $('#kn-add').hidden = st.kids.length >= (st.paid && st.plan === 'a1' ? 1 : MAX);
     sum();
   }
   function sum() {
     $('#kn-price').textContent = fmt(price()) + ' · ' + rub() + ' ₽';
     $('#kn-p1').textContent = fmt(P.kan); $('#kn-p2').textContent = fmt(P.kanTeam);
-    $('#kn-pay').textContent = 'Оплатить ' + fmt(price()) + ' (демо)';
+    if (!TG) $('#kn-pay').textContent = 'Оплатить ' + fmt(price()) + ' (демо)';
+    else $('#kn-how').innerHTML = Pay.box('Здравствуйте! Хочу оплатить «Каникулы агента» для ' + ['одного ребёнка', 'двоих детей', 'троих детей', 'четверых детей'][st.kids.length - 1] + ': ' + fmt(price()) + ' (из России ' + rub() + ' ₽). Пришлите, пожалуйста, способ оплаты и код.');
     var sn = ready().map(function (k) { var s = Kan.secret(k.name, +k.month); return s ? k.name.trim() + ': ' + s : ''; }).filter(Boolean);
     $('#kn-secret').textContent = sn.length ? 'Тайное имя в удостоверении — ' + sn.join(', ') + '.' : '';
   }
@@ -269,7 +271,24 @@ var Kan = (function () {
     } catch (e) { note.textContent = 'Этот браузер не смог собрать PDF. Откройте страницу в Chrome или Safari.'; }
     finally { b.textContent = label; b.disabled = false; }
   };
-  $('#kn-again').onclick = function () { st.paid = false; save(); preview(); };
+  $('#kn-again').onclick = function () { st.paid = false; st.plan = ''; save(); form(); preview(); };
+  if (TG) {
+    $('#kn-codef').hidden = false;
+    var cerr = $('#kn-cerr'), cin = $('#kn-code');
+    $('#kn-apply').onclick = async function () {
+      var b = this; if (b.disabled) return; cerr.textContent = '';
+      if (!ready().length) { warn.textContent = 'Впишите имя агента: оно будет в удостоверении.'; box.querySelector('input').focus(); return; }
+      b.disabled = true;
+      try {
+        var p = await Pay.product(cin.value);
+        if (!p) cerr.textContent = 'Код не подошёл. Проверьте буквы и цифры: в кодах нет букв O, I, L и цифр 0, 1.';
+        else if (p !== 'a1' && p !== 'a2') cerr.textContent = 'Это код на квест или «Новогоднее утро». Его вводят на странице квеста.';
+        else if (p === 'a1' && st.kids.length > 1) cerr.textContent = 'Этот код на одного агента. Уберите лишних или напишите нам в Telegram, поменяем код.';
+        else { st.paid = true; st.plan = p; save(); cin.value = ''; form(); preview(); $('#kn-get').scrollIntoView({behavior: 'smooth', block: 'center'}); }
+      } finally { b.disabled = false; }
+    };
+    cin.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#kn-apply').click(); });
+  } else $('#kn-again').hidden = false;
 
   form(); preview();
 })();
