@@ -19,8 +19,8 @@
 <meta name="theme-color" content="#0a3643">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/kanikuly.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=38">
+<link rel="stylesheet" href="css/kanikuly.css?v=2">
 </head>
 <body class="page kn-page">
 <header class="top"><div class="wrapw"><a class="logo" href="index.html">Новогодние <span>затеи</span></a><nav class="nav" aria-label="Разделы"><a href="index.html">Главная</a><a href="zatei.html" aria-current="page">Затеи</a><a href="help.html">Помощь</a></nav></div></header>
@@ -43,15 +43,16 @@
         <div class="kn-sum" id="kn-price"></div>
         <p>Один ребёнок — <span id="kn-p1"></span>, двое и больше — <span id="kn-p2"></span>. Меньше рубля за вечер без экрана.</p>
         <p id="kn-secret"></p>
-        <div class="demo"><b>Демо. Оплата не подключена.</b><br>Деньги не списываются, данные карты не нужны. Кнопка ниже просто открывает все листы.</div>
-        <button class="btn" id="kn-pay" type="button">Оплатить</button>
+        <div id="kn-how"><div class="demo"><b>Демо. Оплата не подключена.</b><br>Деньги не списываются, данные карты не нужны. Кнопка ниже просто открывает все листы.</div>
+        <button class="btn" id="kn-pay" type="button">Оплатить</button></div>
+        <div class="kn-code" id="kn-codef" hidden><label class="kn-f" for="kn-code">Уже оплатили? Введите код<span class="kn-cbox"><input id="kn-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ABCDE-FGHJK"><button class="btn alt" id="kn-apply" type="button">Применить</button></span></label><p class="kn-err" id="kn-cerr" role="alert"></p></div>
       </div>
       <div class="kn-pay" id="kn-get" hidden>
         <p class="kn-ok">Все листы открыты.</p>
         <p>В файле: правила для взрослых, карточки с буквами, 10 дней и «Дело агента» для каждого ребёнка. Если поменяли имя, просто скачайте файл заново.</p>
         <button class="btn" id="kn-pdf" type="button">Скачать PDF</button>
         <p id="kn-note" role="status"></p>
-        <button class="pc-link" id="kn-again" type="button">Сбросить демо-оплату</button>
+        <button class="pc-link" id="kn-again" type="button" hidden>Сбросить демо-оплату</button>
       </div>
     </div>
     <div class="pc-sheets" id="kn-sheets" aria-label="Листы файла"></div>
@@ -76,13 +77,15 @@
   <div class="pc-big-bar"><button type="button" class="pc-prev" aria-label="Предыдущий лист">‹</button><span class="pc-big-n"></span><button type="button" class="pc-next" aria-label="Следующий лист">›</button><button type="button" class="pc-x" aria-label="Закрыть">×</button></div>
   <div class="pc-big-body"></div>
 </dialog>
-<script src="config.js?v=35"></script>
+<script src="config.js?v=38"></script>
 <script src="js/icons.js"></script>
 <script src="js/figart.js"></script>
 <script src="js/art.js"></script>
 <script src="js/pdf.js"></script>
 <script src="js/site.js"></script>
 <script src="js/mascot.js"></script>
-<script src="js/kanikuly.js?v=1"></script>
+<script src="data/codes.js?v=1"></script>
+<script src="js/pay.js?v=1"></script>
+<script src="js/kanikuly.js?v=2"></script>
 </body>
 </html>
