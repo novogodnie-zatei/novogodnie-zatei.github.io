@@ -171,6 +171,7 @@ var Kan = (function () {
   var fmt = function (n) { return n.toFixed(2).replace('.', ',') + ' BYN'; };
   var st = {kids: [{name: '', month: -1}], paid: false};
   try { var s = JSON.parse(localStorage.getItem(KEYS)); if (s && s.kids && s.kids.length) st = s; } catch (e) {}
+  if (CONFIG.free) { st.paid = true; if (st.plan === 'a1') st.plan = ''; var okp = $('#kn-get .kn-ok'); if (okp) okp.textContent = 'Сейчас бесплатно: все листы открыты.'; }   // бесплатный период
   var save = function () { try { localStorage.setItem(KEYS, JSON.stringify(st)); } catch (e) {} };
   var price = function () { return st.kids.length > 1 ? P.kanTeam : P.kan; };
   var rub = function () { return st.kids.length > 1 ? P.kanTeamRub : P.kanRub; };
