@@ -2,6 +2,7 @@
    api: '' = демо без сервера: квест собирается в браузере, оплата ненастоящая. */
 var CONFIG = {
   api: '',
+  free: true,         /* true = квест, «Утро» и «Каникулы» открыты всем без оплаты; false = снова платно */
   paid: true,         /* true = платные «Утро» и «Каникулы» показаны */
   demo: false,        /* true = кнопка «Оплатить (демо)»; false без сервера = оплата через Telegram и коды (js/pay.js) */
   prices: {one: 14.9, team: 18.9, oneRub: 390, teamRub: 490, code: 11.9, pack: 30, utro: 4.9, utroRub: 160, kan: 9.9, kanTeam: 12.9, kanRub: 320, kanTeamRub: 420},
