@@ -91,7 +91,7 @@
     },
     form: function () {
       var pet = clean(F.pet);
-      return shell([F.first && clean(F.kids[0].name) ? 'ready' : 'home', 'Назад'], 'Личное дело', '<h2>Кто будет агентом?</h2><p>Фамилия, адрес и школа не нужны. Квест стоит ' + rub(PR.one) + ', для двоих и больше ' + rub(PR.team) + '. Начало увидите до оплаты.</p>' +
+      return shell([F.first && clean(F.kids[0].name) ? 'ready' : 'home', 'Назад'], 'Личное дело', '<h2>Кто будет агентом?</h2><p>Фамилия, адрес и школа не нужны. ' + (CONFIG.free ? 'Сейчас квест бесплатно.' : 'Квест стоит ' + rub(PR.one) + ', для двоих и больше ' + rub(PR.team) + '. Начало увидите до оплаты.') + '</p>' +
         '<fieldset><legend>Сколько детей играет</legend>' + seg('n', [[1, 'Один'], [2, 'Двое'], [3, 'Трое'], [4, 'Четверо']], F.n, 'ages') + '</fieldset>' +
         F.kids.slice(0, F.n).map(function (k, i) { return '<div' + (i ? ' class="kid"' : '') + '>' + kidName(i, F.n > 1 ? ['Первый', 'Второй', 'Третий', 'Четвёртый'][i] + ' агент: имя' : 'Имя ребёнка') + '<fieldset><legend>Возраст</legend>' + ages(i) + '</fieldset></div>'; }).join('') +
         (F.n > 1 ? '<p class="small" style="margin-top:14px">Если ребёнок читает лучше или хуже ровесников, смело берите соседний возраст.</p><fieldset><legend>Подарок</legend>' + seg('gifts', [['one', 'Один на всех'], ['own', 'У каждого свой']], F.gifts) + '</fieldset>' : '') +
@@ -120,8 +120,8 @@
     },
     preview: function () {
       var q = S.quest, m = q.total - 2;
-      return shell(['places', 'Назад к местам'], 'Черновик дела', '<h2>Квест готов. Вот его начало</h2><p>Письмо и первые две карточки бесплатно.</p><div class="stack">' + View.letter(q) + View.card(q.cards[0], q) + View.card(q.cards[1], q) +
-        '<div class="locked"><b>Ещё ' + m + (m < 5 ? ' карточки' : ' карточек') + ', ' + (q.team ? 'диплом каждому' : 'диплом') + ' и шпаргалка с ответами</b></div></div><div class="go"><button class="btn wide" data-go="pay">Открыть весь квест за ' + price() + '</button></div>');
+      return shell(['places', 'Назад к местам'], 'Черновик дела', '<h2>Квест готов. Вот его начало</h2><p>' + (CONFIG.free ? 'Сейчас весь квест бесплатно.' : 'Письмо и первые две карточки бесплатно.') + '</p><div class="stack">' + View.letter(q) + View.card(q.cards[0], q) + View.card(q.cards[1], q) +
+        '<div class="locked"><b>Ещё ' + m + (m < 5 ? ' карточки' : ' карточек') + ', ' + (q.team ? 'диплом каждому' : 'диплом') + ' и шпаргалка с ответами</b></div></div><div class="go">' + (CONFIG.free ? '<button class="btn wide" data-act="free">Открыть весь квест бесплатно</button>' : '<button class="btn wide" data-go="pay">Открыть весь квест за ' + price() + '</button>') + '</div>');
     },
     pay: function () {
       var demo = CONFIG.demo, tgon = !demo && !Api.remote && Pay.on();
@@ -273,6 +273,7 @@
     app.innerHTML = screens[S.screen](); $('#print').innerHTML = '';
     if (S.screen === 'home') {
       document.querySelectorAll('[data-price]').forEach(function (e) { e.textContent = rub(PR[e.dataset.price]); });
+      if (CONFIG.free) document.querySelectorAll('[data-free]').forEach(function (e) { e.textContent = e.dataset.free; });
       if (SAMPLE) $('#sample').innerHTML = SAMPLE;
       if (kept()) $('#resume').hidden = false;
       fillPhones();
@@ -296,7 +297,7 @@
 
   function utroBlock() {
     if (S.example) return '';
-    if (F.utroPaid) return '<div class="utrodl"><h3>«Новогоднее утро»</h3><p class="small">Записку положите у ёлки утром 1 января, бирки привяжите к подаркам.</p><button class="btn alt wide" data-act="utro">Скачать PDF: записка, бирки, раскраска</button></div>';
+    if (F.utroPaid || (CONFIG.free && Utro.open())) return '<div class="utrodl"><h3>«Новогоднее утро»</h3><p class="small">Записку положите у ёлки утром 1 января, бирки привяжите к подаркам.</p><button class="btn alt wide" data-act="utro">Скачать PDF: записка, бирки, раскраска</button></div>';
     return Utro.open() ? '<p class="utroline">Записку «Подарки доставлены», бирки и раскраску с именем можно <button data-go="utropay">добавить до 30 декабря</button>.</p>' : '';
   }
   var acts = {
@@ -331,6 +332,7 @@
       work(b, 'Собираем и проверяем…', async function () { try { var m = Api.mask(input()); set(await Api.preview(m.input), m.words); S.token = ''; Api.track('form_done'); go('preview'); } catch (e) { S.fail = e.message.replace('Цепочка не сложилась: ', ''); render(); $('.failbox').scrollIntoView({block: 'center'}); } });
     },
     paid: function (b) { work(b, 'Открываем…', async function () { try { F.utroPaid = !!(F.utro && Utro.open()); await unlock(await Api.pay(F.n)); Api.track('paid'); if (F.utroPaid) Api.track('utro_paid'); } catch (e) { toast(e.message); } }); },
+    free: function (b) { work(b, 'Открываем…', async function () { try { F.utroPaid = Utro.open(); F.utro = F.utroPaid; await unlock('free'); Api.track('free'); } catch (e) { toast(e.message); } }); },
     utrotoggle: function () { F.utro = !F.utro; draft(); var y = scrollY; render(); scrollTo(0, y); },
     utropaid: function () { F.utroPaid = true; F.utro = true; save(); Api.track('utro_paid'); S.tab = 'cheat'; go('result'); toast('Готово. Файл «Новогоднее утро» в начале шпаргалки.'); },
     utro: function (b) { saveFile(b, 'novogodnee-utro.pdf', function (btn) { return Pdf.make(Utro.sheets(S.quest), function (i, n) { btn.textContent = 'Готовим лист ' + i + ' из ' + n; }); }); },
